@@ -58,7 +58,7 @@
   .hero .cta-link{color:#0A2540; text-decoration-color:rgba(10,37,64,.4)}
 
   /* agent notification toasts — the laptop ↔ lab loop, live */
-  .toasts{position:absolute; right:4vw; bottom:42px; width:332px; z-index:2; display:grid}
+  .toasts{position:absolute; left:4.5vw; right:auto; bottom:25%; width:332px; z-index:2; display:grid}
   .toast{grid-area:1/1; display:flex; gap:11px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 32px rgba(10,37,64,.16); padding:13px 16px; opacity:0; animation:toastCycle 12s ease-in-out infinite}
   .toast.t2{animation-delay:4s}
   .toast.t3{animation-delay:8s}
@@ -200,7 +200,7 @@
     .topnav .btn{white-space:nowrap; padding:8px 15px; font-size:13.5px; flex:none}
     .hero{display:flex; flex-direction:column; background:linear-gradient(180deg,#AED6F5,#E6F2FC)}
     .hero-in{order:1; padding-bottom:30px}
-    .toasts{order:2; position:static; width:auto; margin:0 28px 26px}
+    .toasts{position:absolute; left:12px; right:auto; bottom:96px; width:min(270px,74vw); margin:0}
     .hero img.bg{order:3; position:relative; inset:auto; width:100%; height:250px; object-position:50% 100%}
     .hero::before{display:none}
     section{margin-top:84px}
