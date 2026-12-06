@@ -38,7 +38,7 @@
   .hero{position:relative; overflow:hidden; background:#3B8EE8; min-height:min(94vh,1020px); display:flex; flex-direction:column}
   .bgwrap{position:absolute; left:50%; bottom:0; width:max(102%, 175.5vh); aspect-ratio:2304/1008; min-height:100%; transform:translateX(-50%); transform-origin:50% 88%; z-index:0; will-change:transform}
   .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:fill; image-rendering:pixelated}
-  .term{position:absolute; left:79.6%; top:28.6%; width:4.2%; height:5.4%; background:#0C1724; overflow:hidden}
+  .term{position:absolute; left:80.2%; top:29.2%; width:5.2%; height:6.6%; background:#0C1724; overflow:hidden; border-radius:3px; box-shadow:0 0 0 1px rgba(139,240,154,.25), 0 0 18px rgba(139,240,154,.18)}
   .term canvas{width:100%; height:100%; display:block; image-rendering:pixelated}to{transform:scale(1.055) translateY(-5px)}}
   .grassline{position:absolute; left:-2%; right:-2%; bottom:0; height:30px; z-index:1; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='30' viewBox='0 0 46 30'%3E%3Cpath d='M3 30 L5.5 13 L8 30 Z' fill='%234E943A'/%3E%3Cpath d='M11 30 L13 18 L15.5 30 Z' fill='%235CA244'/%3E%3Cpath d='M19 30 L21.5 9 L24 30 Z' fill='%234E943A'/%3E%3Cpath d='M28 30 L30 16 L32.5 30 Z' fill='%237AC74F'/%3E%3Cpath d='M36 30 L38.5 12 L41 30 Z' fill='%235CA244'/%3E%3C/svg%3E"); background-repeat:repeat-x; background-size:46px 30px; transform-origin:50% 100%; animation:sway 7s ease-in-out infinite alternate}
   @keyframes bob{from{transform:translate(-50%,0)}to{transform:translate(-50%,-5px)}}
@@ -306,6 +306,12 @@
   .footline .wm{font-family:var(--serif); font-size:21px; color:var(--ink)}
   .footline .wm span{color:rgba(10,37,64,.55)}
   .footline a{color:var(--body); text-decoration:none; font-weight:500}
+
+  .tdots{display:inline-flex; gap:3px; margin-left:5px; vertical-align:middle}
+  .tdots i{width:5px; height:5px; border-radius:50%; background:#0A2540; opacity:.35; animation:tdotB 1.1s ease-in-out infinite}
+  .tdots i:nth-child(2){animation-delay:.15s}
+  .tdots i:nth-child(3){animation-delay:.3s}
+  @keyframes tdotB{0%,60%,100%{transform:translateY(0); opacity:.35}30%{transform:translateY(-3px); opacity:.9}}
 </style>
 </head>
 <body>
@@ -338,15 +344,15 @@
   <div class="toasts a" aria-hidden="true">
     <div class="toast ta">
       <span class="tava user"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6" fill="#fff"/><path d="M5 19.5c.8-3.4 3.6-5 7-5s6.2 1.6 7 5" fill="#fff"/></svg></span>
-      <div class="tbody"><div class="ttop"><b>Admin</b><span class="tpill sent">Sent</span></div>
-      <p>Spec sent from the laptop</p></div>
+      <div class="tbody"><div class="ttop"><b>Owner</b><span class="tpill sent">Sent</span></div>
+      <p>Spec sent from the phone</p></div>
     </div>
   </div>
   <div class="toasts b" aria-hidden="true">
     <div class="toast tb1">
       <span class="tava muse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L14.2 9.8 L21 12 L14.2 14.2 L12 21 L9.8 14.2 L3 12 L9.8 9.8 Z" fill="#fff"/></svg></span>
       <div class="tbody"><div class="ttop"><b>Muse</b><span class="tpill sent">Breaking it down</span></div>
-      <p>One spec, split into 3 agent briefs</p></div>
+      <p>One spec, split into 3 agent briefs <span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span></p></div>
     </div>
     <div class="toast tb2">
       <span class="tdot green pulse"></span>
