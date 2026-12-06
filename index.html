@@ -341,6 +341,11 @@
   @keyframes bflyFloat1{0%,100%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(-16px,-13px) rotate(3deg)}55%{transform:translate(7px,-5px) rotate(-2deg)}80%{transform:translate(-9px,7px) rotate(4deg)}}
   @keyframes bflyFloat2{0%,100%{transform:translate(0,0) rotate(3deg)}30%{transform:translate(13px,-10px) rotate(-4deg)}60%{transform:translate(-11px,-3px) rotate(2deg)}85%{transform:translate(5px,8px) rotate(-3deg)}}
   @media (prefers-reduced-motion: reduce){.bfly{animation:none} .bfly .wgl, .bfly .wgr{animation:none}}
+
+  /* v39: hero art melts into the page, same fade as the footer band */
+  .bgwrap::after{content:""; position:absolute; left:0; right:0; bottom:0; height:130px; background:linear-gradient(180deg, rgba(246,245,240,0) 0%, rgba(246,245,240,.5) 55%, #F6F5F0 100%); z-index:2; pointer-events:none}
+  .tst{z-index:3}
+  .term{z-index:3}
 </style>
 </head>
 <body>

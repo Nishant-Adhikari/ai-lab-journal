@@ -251,6 +251,12 @@
   @keyframes bflyFloat1{0%,100%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(-16px,-13px) rotate(3deg)}55%{transform:translate(7px,-5px) rotate(-2deg)}80%{transform:translate(-9px,7px) rotate(4deg)}}
   @keyframes bflyFloat2{0%,100%{transform:translate(0,0) rotate(3deg)}30%{transform:translate(13px,-10px) rotate(-4deg)}60%{transform:translate(-11px,-3px) rotate(2deg)}85%{transform:translate(5px,8px) rotate(-3deg)}}
   @media (prefers-reduced-motion: reduce){.bfly{animation:none} .bfly .wgl, .bfly .wgr{animation:none}}
+
+  /* v39: universal footer (same as every page) */
+  .grassband::before{content:""; position:absolute; top:0; left:0; right:0; height:120px; background:linear-gradient(180deg, rgba(246,245,240,.95), rgba(246,245,240,0)); z-index:1}
+  .footline{position:absolute; top:0; left:50%; transform:translateX(-50%); width:min(1240px,100%); padding:24px 28px 0; display:flex; justify-content:space-between; align-items:baseline; gap:20px; flex-wrap:wrap; z-index:3; font-size:14px; color:rgba(26,26,26,.75)}
+  .footline .wm{font-family:var(--serif); font-size:21px; color:var(--ink)}
+  .footline .wm span{color:rgba(26,26,26,.55)}
 </style>
 </head>
 
@@ -291,21 +297,6 @@
   </section>
 </div>
 
-<footer>
-  <div class="wrap">
-    <div class="topbar" style="margin-bottom:14px">
-      <span class="wordmark" style="font-size:22px">AI Lab <span>· Experiments Journal</span></span>
-      <nav class="topnav">
-        <a href="index.html#lab">The Lab</a>
-        <a href="index.html#film">The Film</a>
-        <a href="index.html#experiments">Experiments</a>
-        <a href="open-source.html">Open Source</a>
-        <a href="skills.html">Skills</a>
-      </nav>
-    </div>
-    <p>Built solo, run by agents. A home lab journal, talk level only: no addresses, no hostnames, no keys.</p>
-  </div>
-<div class="grassband"><div class="beewrap"><div class="bee"><svg viewBox="0 0 38 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse class="wing" cx="15" cy="7" rx="7" ry="4.5" fill="#FFFFFF" opacity=".9"/><ellipse class="wing" cx="24" cy="6" rx="6" ry="4" fill="#FFFFFF" opacity=".7"/><rect x="6" y="12" width="24" height="13" rx="6.5" fill="#FFC93C"/><rect x="13" y="12" width="5" height="13" fill="#26221F"/><rect x="22" y="12" width="5" height="13" fill="#26221F"/><circle cx="31" cy="17" r="4.6" fill="#26221F"/><rect x="2" y="17" width="4" height="3" fill="#26221F"/></svg></div></div><div class="bfly b1" aria-hidden="true"><svg viewBox="0 0 32 26"><g class="wgl"><ellipse cx="9" cy="9" rx="8" ry="6" fill="#F2A541"/><ellipse cx="10" cy="18" rx="6" ry="4.5" fill="#F2A541" opacity=".75"/></g><g class="wgr"><ellipse cx="23" cy="9" rx="8" ry="6" fill="#F2A541"/><ellipse cx="22" cy="18" rx="6" ry="4.5" fill="#F2A541" opacity=".75"/></g><rect x="14.6" y="5" width="2.8" height="15" rx="1.4" fill="#26221F"/><circle cx="16" cy="4.4" r="2.2" fill="#26221F"/></svg></div><div class="bfly b2" aria-hidden="true"><svg viewBox="0 0 32 26"><g class="wgl"><ellipse cx="9" cy="9" rx="8" ry="6" fill="#7FB8EC"/><ellipse cx="10" cy="18" rx="6" ry="4.5" fill="#7FB8EC" opacity=".75"/></g><g class="wgr"><ellipse cx="23" cy="9" rx="8" ry="6" fill="#7FB8EC"/><ellipse cx="22" cy="18" rx="6" ry="4.5" fill="#7FB8EC" opacity=".75"/></g><rect x="14.6" y="5" width="2.8" height="15" rx="1.4" fill="#26221F"/><circle cx="16" cy="4.4" r="2.2" fill="#26221F"/></svg></div><div class="gb-text">Made using AI Lab</div></div>
-</footer>
+<div class="grassband"><div class="footline"><span class="wm">AI Lab <span>· Experiments Journal</span></span><span>Built and run by Nishant Adhikari · Entries are added as experiments conclude.</span></div><div class="beewrap"><div class="bee"><svg viewBox="0 0 38 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse class="wing" cx="15" cy="7" rx="7" ry="4.5" fill="#FFFFFF" opacity=".9"/><ellipse class="wing" cx="24" cy="6" rx="6" ry="4" fill="#FFFFFF" opacity=".7"/><rect x="6" y="12" width="24" height="13" rx="6.5" fill="#FFC93C"/><rect x="13" y="12" width="5" height="13" fill="#26221F"/><rect x="22" y="12" width="5" height="13" fill="#26221F"/><circle cx="31" cy="17" r="4.6" fill="#26221F"/><rect x="2" y="17" width="4" height="3" fill="#26221F"/></svg></div></div><div class="bfly b1" aria-hidden="true"><svg viewBox="0 0 32 26"><g class="wgl"><ellipse cx="9" cy="9" rx="8" ry="6" fill="#F2A541"/><ellipse cx="10" cy="18" rx="6" ry="4.5" fill="#F2A541" opacity=".75"/></g><g class="wgr"><ellipse cx="23" cy="9" rx="8" ry="6" fill="#F2A541"/><ellipse cx="22" cy="18" rx="6" ry="4.5" fill="#F2A541" opacity=".75"/></g><rect x="14.6" y="5" width="2.8" height="15" rx="1.4" fill="#26221F"/><circle cx="16" cy="4.4" r="2.2" fill="#26221F"/></svg></div><div class="bfly b2" aria-hidden="true"><svg viewBox="0 0 32 26"><g class="wgl"><ellipse cx="9" cy="9" rx="8" ry="6" fill="#7FB8EC"/><ellipse cx="10" cy="18" rx="6" ry="4.5" fill="#7FB8EC" opacity=".75"/></g><g class="wgr"><ellipse cx="23" cy="9" rx="8" ry="6" fill="#7FB8EC"/><ellipse cx="22" cy="18" rx="6" ry="4.5" fill="#7FB8EC" opacity=".75"/></g><rect x="14.6" y="5" width="2.8" height="15" rx="1.4" fill="#26221F"/><circle cx="16" cy="4.4" r="2.2" fill="#26221F"/></svg></div><div class="gb-text">Made using AI Lab</div></div>
 </body>
 </html>
