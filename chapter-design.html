@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design · AI Lab · Experiments Journal</title>
+<meta name="description" content="Chapter III of how to design an AI lab: the design that keeps it honest.">
+<style>
+  :root{--bg:#F6F5F0; --panel:#FFFFFF; --ink:#0A2540; --body:#3D4852; --muted:#8A94A6; --line:rgba(10,37,64,.12); --blue:#2563EB; --green:#177245; --green-bg:#E5F4EC; --amber:#9A6A00; --amber-bg:#FBF0D9; --shadow:0 1px 2px rgba(10,37,64,.05), 0 12px 32px -16px rgba(10,37,64,.18); --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+  *{margin:0; padding:0; box-sizing:border-box}
+  body{background:var(--bg); background-image:linear-gradient(rgba(10,37,64,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(10,37,64,.05) 1px, transparent 1px); background-size:56px 56px; color:var(--body); font-family:var(--sans); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .topbar{position:sticky; top:14px; z-index:20; max-width:1760px; margin:14px auto 0; width:94vw; background:rgba(255,255,255,.72); backdrop-filter:blur(12px) saturate(1.25); -webkit-backdrop-filter:blur(12px) saturate(1.25); border:1px solid rgba(255,255,255,.65); border-radius:16px; padding:10px 12px 10px 22px; display:flex; align-items:center; gap:28px; box-shadow:0 8px 28px rgba(10,37,64,.12)}
+  .wordmark{font-family:var(--serif); font-size:21px; color:var(--ink); text-decoration:none; white-space:nowrap}
+  .wordmark span{color:var(--muted)}
+  .topbar nav{margin-left:auto; display:flex; gap:26px; align-items:center}
+  .topbar nav a{text-decoration:none; font-size:14.5px; color:var(--body); font-weight:500}
+  .topbar nav a:hover{color:var(--ink)}
+  .topbar nav a.btn{color:#fff}
+  .btn{display:inline-block; background:#111; color:#fff; border-radius:999px; padding:10px 20px; font-size:14.5px; font-weight:500; text-decoration:none}
+  .layout{max-width:1240px; margin:0 auto; width:94vw; display:grid; grid-template-columns:280px 1fr; gap:64px; padding:56px 0 90px}
+  .side{position:sticky; top:110px; align-self:start}
+  .side .side-title{font-size:16px; color:var(--body); line-height:1.45; margin-bottom:18px}
+  .side .try{display:inline-block; background:#111; color:#fff; border-radius:10px; padding:9px 16px; font-size:14px; font-weight:500; text-decoration:none; margin-bottom:38px}
+  .chgroup{margin-bottom:30px}
+  .chgroup h4{font-size:15.5px; color:var(--ink); font-weight:600; margin-bottom:12px}
+  .chgroup h4 .rn{color:var(--muted); font-weight:400; font-family:var(--mono); font-size:13px; margin-right:8px}
+  .chgroup ul{list-style:none}
+  .chgroup li{margin:9px 0}
+  .chgroup li a{text-decoration:none; font-size:15px; color:var(--body); display:flex; gap:10px; align-items:baseline}
+  .chgroup li a::before{content:""; width:13px; height:13px; border-radius:50%; border:2px solid rgba(10,37,64,.25); flex:none; position:relative; top:1px}
+  .chgroup li a:hover{color:var(--ink)}
+  .chgroup li a.cur{color:var(--ink); font-weight:600}
+  .chgroup li a.cur::before{border-color:var(--blue); background:var(--blue); box-shadow:inset 0 0 0 2.5px var(--bg)}
+  .pill{display:inline-block; font-size:13px; font-weight:500; color:var(--body); border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:4px 14px; margin-bottom:22px}
+  main h1{font-size:clamp(36px,4.4vw,54px); line-height:1.08; letter-spacing:-.02em; font-weight:500; color:var(--ink); margin-bottom:30px}
+  main .lede p{font-size:18.5px; color:var(--body); margin-bottom:20px; max-width:62ch}
+  .art{width:100%; border-radius:18px; display:block; margin:38px 0 10px; box-shadow:var(--shadow)}
+  article{padding:44px 0 6px; border-top:1px solid var(--line); margin-top:44px}
+  article:first-of-type{border-top:none; margin-top:26px}
+  article h2{font-size:27px; font-weight:600; color:var(--ink); letter-spacing:-.01em; margin-bottom:14px}
+  article p{margin-bottom:16px; max-width:68ch}
+  article ul{margin:0 0 16px 20px}
+  article li{margin:6px 0}
+  article a{color:var(--blue); text-decoration:none; font-weight:500}
+  .foot{max-width:1240px; margin:0 auto; width:94vw; padding:26px 0 44px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+  .foot a{color:var(--body); text-decoration:none; font-weight:500}
+  @media (max-width:860px){ .layout{grid-template-columns:1fr; gap:8px; padding-top:34px} .side{position:static} .topbar nav a:not(.btn){display:none} }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="wordmark" href="index.html">AI Lab <span>&middot; Experiments Journal</span></a>
+    <nav>
+      <a href="index.html#lab">The Lab</a>
+      <a href="index.html#film">The Film</a>
+      <a href="index.html#experiments">Experiments</a>
+      <a href="open-source.html">Open Source</a>
+      <a class="btn" href="index.html#guide">All chapters</a>
+    </nav>
+  </div>
+  <div class="layout">
+    <aside class="side">
+<p class="side-title">How to design an AI lab,<br>with Muse and the agents</p>
+<a class="try" href="index.html#experiments">Read the journal &rarr;</a>
+<div class="chgroup"><h4><span class="rn">(I)</span>Hardware</h4><ul>
+<li><a href="chapter-hardware.html#the-machine">The machine</a></li>
+<li><a href="chapter-hardware.html#bought">Bought for the lab</a></li>
+<li><a href="chapter-hardware.html#power">Power and recovery</a></li>
+<li><a href="chapter-hardware.html#setup">Setup day</a></li>
+</ul></div>
+<div class="chgroup"><h4><span class="rn">(II)</span>Software</h4><ul>
+<li><a href="chapter-software.html#the-model">The model</a></li>
+<li><a href="chapter-software.html#the-harness">The harness</a></li>
+<li><a href="chapter-software.html#the-queue">The queue and the trace store</a></li>
+<li><a href="chapter-software.html#the-benchmark">The benchmark</a></li>
+</ul></div>
+<div class="chgroup"><h4><span class="rn">(III)</span>Design</h4><ul>
+<li><a href="#one-door" class="cur">One door</a></li>
+<li><a href="#the-bridge">The bridge</a></li>
+<li><a href="#the-attack">The attack</a></li>
+<li><a href="#house-rules">House rules</a></li>
+</ul></div>
+</aside>
+    <main>
+      <span class="pill">Chapter III</span>
+      <h1>The design that keeps it honest</h1>
+      <div class="lede"><p>The lab's design fits on one diagram: 20 components, 23 connections, one bridge. This chapter is the reasoning the diagram compresses.</p>
+<p>Two ideas do most of the work. There is exactly one door, and the design was attacked before it was built: two formal adversarial reviews, 23 findings, and six must-fixes that all had to land before a single step of setup. What survived that process is what this chapter describes.</p></div>
+      <img class="art" src="media/ch-design.webp" alt="Pixel art of the lab's design: a blueprint with a box-and-arrow diagram">
+      <article id="one-door"><h2>One door</h2>
+<p>Muse is the only entry point. The owner talks to Muse, Muse writes the brief, and the brief crosses the bridge to the lab. The owner never connects to the Studio directly, and no other path in exists: no second account, no gateway, no open ports. Everything inside the lab binds to loopback.</p>
+<p>One door is a security model and a simplicity model at the same time. There is one conversation to audit, one queue to watch, and one place where an instruction can enter the system.</p></article><article id="the-bridge"><h2>The bridge</h2>
+<p>The one door is Tailscale SSH. Identity comes from the tailnet sign-in, so there are no key files to copy, leak, or rotate. Apple's own Remote Login stays off, and the break-glass option is the oldest one there is: walk up to the machine and use its console.</p>
+<p>The bridge gets its own short film, 81 seconds, under <a href="index.html#film">The Film</a> on the front page. It is the only connection between the laptop and the lab, which is exactly why it earned one.</p></article><article id="the-attack"><h2>The attack</h2>
+<p>Before setup, the design went through two formal adversarial reviews: 23 findings, then six must-fixes. The sharpest was a contradiction inside the design itself: disk encryption versus unattended reboot, resolved in favour of self-recovery, and told in full in <a href="chapter-hardware.html#power">Power and recovery</a>. Another killed a connection the chosen tools cannot actually build, a tunnel that existed only on the diagram.</p>
+<p>The verdict was build, with the must-fixes. All six are applied, and the design, the reviews, and the runbook are version-controlled together. The diagram the architect attacked is embedded in <a href="index.html#experiments">Experiment 001</a>, with the full-size version one click past it.</p></article><article id="house-rules"><h2>House rules</h2>
+<p>Four rules run the lab, and they are printed on the front page. Local means local: agent work runs on the lab's own model, and a tool that cannot prove that does not join. One door: a single bridge in, everything else loopback. Verify, then claim: nothing is done until it has been checked against the live system. And this page is the story, not the keys: infrastructure is described at talk level, and operational details never appear here.</p>
+<p>The rules are boring on purpose. A lab that runs itself at 3 AM should be run by boring rules, checked often, and changed rarely.</p></article>
+    </main>
+  </div>
+  <div class="foot">
+    <span>AI Lab &middot; Experiments Journal</span>
+    <span><a href="index.html#guide">&larr; All chapters</a> &nbsp;&middot;&nbsp; Built solo, run by agents</span>
+  </div>
+</body>
+</html>

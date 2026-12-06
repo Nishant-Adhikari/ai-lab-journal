@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardware · AI Lab · Experiments Journal</title>
+<meta name="description" content="Chapter I of how to design an AI lab: the machine it runs on.">
+<style>
+  :root{--bg:#F6F5F0; --panel:#FFFFFF; --ink:#0A2540; --body:#3D4852; --muted:#8A94A6; --line:rgba(10,37,64,.12); --blue:#2563EB; --green:#177245; --green-bg:#E5F4EC; --amber:#9A6A00; --amber-bg:#FBF0D9; --shadow:0 1px 2px rgba(10,37,64,.05), 0 12px 32px -16px rgba(10,37,64,.18); --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+  *{margin:0; padding:0; box-sizing:border-box}
+  body{background:var(--bg); background-image:linear-gradient(rgba(10,37,64,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(10,37,64,.05) 1px, transparent 1px); background-size:56px 56px; color:var(--body); font-family:var(--sans); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .topbar{position:sticky; top:14px; z-index:20; max-width:1760px; margin:14px auto 0; width:94vw; background:rgba(255,255,255,.72); backdrop-filter:blur(12px) saturate(1.25); -webkit-backdrop-filter:blur(12px) saturate(1.25); border:1px solid rgba(255,255,255,.65); border-radius:16px; padding:10px 12px 10px 22px; display:flex; align-items:center; gap:28px; box-shadow:0 8px 28px rgba(10,37,64,.12)}
+  .wordmark{font-family:var(--serif); font-size:21px; color:var(--ink); text-decoration:none; white-space:nowrap}
+  .wordmark span{color:var(--muted)}
+  .topbar nav{margin-left:auto; display:flex; gap:26px; align-items:center}
+  .topbar nav a{text-decoration:none; font-size:14.5px; color:var(--body); font-weight:500}
+  .topbar nav a:hover{color:var(--ink)}
+  .topbar nav a.btn{color:#fff}
+  .btn{display:inline-block; background:#111; color:#fff; border-radius:999px; padding:10px 20px; font-size:14.5px; font-weight:500; text-decoration:none}
+  .layout{max-width:1240px; margin:0 auto; width:94vw; display:grid; grid-template-columns:280px 1fr; gap:64px; padding:56px 0 90px}
+  .side{position:sticky; top:110px; align-self:start}
+  .side .side-title{font-size:16px; color:var(--body); line-height:1.45; margin-bottom:18px}
+  .side .try{display:inline-block; background:#111; color:#fff; border-radius:10px; padding:9px 16px; font-size:14px; font-weight:500; text-decoration:none; margin-bottom:38px}
+  .chgroup{margin-bottom:30px}
+  .chgroup h4{font-size:15.5px; color:var(--ink); font-weight:600; margin-bottom:12px}
+  .chgroup h4 .rn{color:var(--muted); font-weight:400; font-family:var(--mono); font-size:13px; margin-right:8px}
+  .chgroup ul{list-style:none}
+  .chgroup li{margin:9px 0}
+  .chgroup li a{text-decoration:none; font-size:15px; color:var(--body); display:flex; gap:10px; align-items:baseline}
+  .chgroup li a::before{content:""; width:13px; height:13px; border-radius:50%; border:2px solid rgba(10,37,64,.25); flex:none; position:relative; top:1px}
+  .chgroup li a:hover{color:var(--ink)}
+  .chgroup li a.cur{color:var(--ink); font-weight:600}
+  .chgroup li a.cur::before{border-color:var(--blue); background:var(--blue); box-shadow:inset 0 0 0 2.5px var(--bg)}
+  .pill{display:inline-block; font-size:13px; font-weight:500; color:var(--body); border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:4px 14px; margin-bottom:22px}
+  main h1{font-size:clamp(36px,4.4vw,54px); line-height:1.08; letter-spacing:-.02em; font-weight:500; color:var(--ink); margin-bottom:30px}
+  main .lede p{font-size:18.5px; color:var(--body); margin-bottom:20px; max-width:62ch}
+  .art{width:100%; border-radius:18px; display:block; margin:38px 0 10px; box-shadow:var(--shadow)}
+  article{padding:44px 0 6px; border-top:1px solid var(--line); margin-top:44px}
+  article:first-of-type{border-top:none; margin-top:26px}
+  article h2{font-size:27px; font-weight:600; color:var(--ink); letter-spacing:-.01em; margin-bottom:14px}
+  article p{margin-bottom:16px; max-width:68ch}
+  article ul{margin:0 0 16px 20px}
+  article li{margin:6px 0}
+  article a{color:var(--blue); text-decoration:none; font-weight:500}
+  .foot{max-width:1240px; margin:0 auto; width:94vw; padding:26px 0 44px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+  .foot a{color:var(--body); text-decoration:none; font-weight:500}
+  @media (max-width:860px){ .layout{grid-template-columns:1fr; gap:8px; padding-top:34px} .side{position:static} .topbar nav a:not(.btn){display:none} }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="wordmark" href="index.html">AI Lab <span>&middot; Experiments Journal</span></a>
+    <nav>
+      <a href="index.html#lab">The Lab</a>
+      <a href="index.html#film">The Film</a>
+      <a href="index.html#experiments">Experiments</a>
+      <a href="open-source.html">Open Source</a>
+      <a class="btn" href="index.html#guide">All chapters</a>
+    </nav>
+  </div>
+  <div class="layout">
+    <aside class="side">
+<p class="side-title">How to design an AI lab,<br>with Muse and the agents</p>
+<a class="try" href="index.html#experiments">Read the journal &rarr;</a>
+<div class="chgroup"><h4><span class="rn">(I)</span>Hardware</h4><ul>
+<li><a href="#the-machine" class="cur">The machine</a></li>
+<li><a href="#bought">Bought for the lab</a></li>
+<li><a href="#power">Power and recovery</a></li>
+<li><a href="#setup">Setup day</a></li>
+</ul></div>
+<div class="chgroup"><h4><span class="rn">(II)</span>Software</h4><ul>
+<li><a href="chapter-software.html#the-model">The model</a></li>
+<li><a href="chapter-software.html#the-harness">The harness</a></li>
+<li><a href="chapter-software.html#the-queue">The queue and the trace store</a></li>
+<li><a href="chapter-software.html#the-benchmark">The benchmark</a></li>
+</ul></div>
+<div class="chgroup"><h4><span class="rn">(III)</span>Design</h4><ul>
+<li><a href="chapter-design.html#one-door">One door</a></li>
+<li><a href="chapter-design.html#the-bridge">The bridge</a></li>
+<li><a href="chapter-design.html#the-attack">The attack</a></li>
+<li><a href="chapter-design.html#house-rules">House rules</a></li>
+</ul></div>
+</aside>
+    <main>
+      <span class="pill">Chapter I</span>
+      <h1>The machine it runs on</h1>
+      <div class="lede"><p>One machine does everything in this lab. It serves the model, hosts the workers, and keeps the record, and it does all three from a desk at home, around the clock.</p>
+<p>This chapter is the physical side of that: what the machine is, what was bought for it, and the two decisions that make a headless box safe to leave alone. Power and recovery come first in the runbook for a reason. A lab that cannot restart itself after an outage is a lab that stops working the first time the lights flicker.</p></div>
+      <img class="art" src="media/ch-hardware.webp" alt="Pixel art of the lab's hardware: a small silver computer and monitor on a desk">
+      <article id="the-machine"><h2>The machine</h2>
+<p>The lab runs on a Mac Studio with an M5 Max chip, 36 GB of unified memory, and 512 GB of storage. It is headless: no monitor, no keyboard, nobody sitting at it. Its jobs are inference box, worker host, and trace store, in one case, on one desk.</p>
+<p>36 GB is the number that matters. The lab's only model, Qwen3-Coder-30B, has to live in that memory alongside the agent sessions that use it, with room left over for the work itself. The full reasoning is in <a href="chapter-software.html#the-model">the model</a>, over in Software.</p></article><article id="bought"><h2>Bought for the lab</h2>
+<p>Two purchases so far. The Mac Studio above, which is the lab. And a StackChan K151, a small desktop robot that will give the lab a voice: speak a brief, and it lands in the same queue as a typed one.</p>
+<p>The StackChan is deliberately parked. Voice is Phase 2, scheduled only after the text pipeline has run end to end and survived its power-cut test. Until then it sits in its box, and this chapter stays short.</p></article><article id="power"><h2>Power and recovery</h2>
+<p>The design rule: after an outage, the lab boots, logs in, and restores itself, with nobody at the console. Three settings carry that rule. Disk encryption stays off, because an encrypted disk waits for a password at boot and a headless box has nobody to type it. Automatic login stays on. Restart after power failure stays on.</p>
+<p>Setup ends with the proof, not the promise: pull the plug, wait, and watch the whole lab come back on its own. That test is the last step of the runbook, and the lab does not count as set up until it passes. The contradiction this resolved, encryption versus unattended reboot, was the sharpest finding of the design review, told in <a href="chapter-design.html#the-attack">the attack</a>.</p></article><article id="setup"><h2>Setup day</h2>
+<p>Setup follows a written runbook, now at version 3: accounts and hardening first, then the bridge, the model, the harness, and the pipeline, in that order. Each step has a check, and the day ends at a single gate: one job travels the whole pipeline, intake to report, under one trace ID.</p>
+<p>Status: the design is final and setup is the queue's current job. It is written up as it happens in <a href="index.html#experiments">Experiment 003</a>.</p></article>
+    </main>
+  </div>
+  <div class="foot">
+    <span>AI Lab &middot; Experiments Journal</span>
+    <span><a href="index.html#guide">&larr; All chapters</a> &nbsp;&middot;&nbsp; Built solo, run by agents</span>
+  </div>
+</body>
+</html>

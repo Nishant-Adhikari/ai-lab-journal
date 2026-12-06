@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software · AI Lab · Experiments Journal</title>
+<meta name="description" content="Chapter II of how to design an AI lab: the software that thinks.">
+<style>
+  :root{--bg:#F6F5F0; --panel:#FFFFFF; --ink:#0A2540; --body:#3D4852; --muted:#8A94A6; --line:rgba(10,37,64,.12); --blue:#2563EB; --green:#177245; --green-bg:#E5F4EC; --amber:#9A6A00; --amber-bg:#FBF0D9; --shadow:0 1px 2px rgba(10,37,64,.05), 0 12px 32px -16px rgba(10,37,64,.18); --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+  *{margin:0; padding:0; box-sizing:border-box}
+  body{background:var(--bg); background-image:linear-gradient(rgba(10,37,64,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(10,37,64,.05) 1px, transparent 1px); background-size:56px 56px; color:var(--body); font-family:var(--sans); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .topbar{position:sticky; top:14px; z-index:20; max-width:1760px; margin:14px auto 0; width:94vw; background:rgba(255,255,255,.72); backdrop-filter:blur(12px) saturate(1.25); -webkit-backdrop-filter:blur(12px) saturate(1.25); border:1px solid rgba(255,255,255,.65); border-radius:16px; padding:10px 12px 10px 22px; display:flex; align-items:center; gap:28px; box-shadow:0 8px 28px rgba(10,37,64,.12)}
+  .wordmark{font-family:var(--serif); font-size:21px; color:var(--ink); text-decoration:none; white-space:nowrap}
+  .wordmark span{color:var(--muted)}
+  .topbar nav{margin-left:auto; display:flex; gap:26px; align-items:center}
+  .topbar nav a{text-decoration:none; font-size:14.5px; color:var(--body); font-weight:500}
+  .topbar nav a:hover{color:var(--ink)}
+  .topbar nav a.btn{color:#fff}
+  .btn{display:inline-block; background:#111; color:#fff; border-radius:999px; padding:10px 20px; font-size:14.5px; font-weight:500; text-decoration:none}
+  .layout{max-width:1240px; margin:0 auto; width:94vw; display:grid; grid-template-columns:280px 1fr; gap:64px; padding:56px 0 90px}
+  .side{position:sticky; top:110px; align-self:start}
+  .side .side-title{font-size:16px; color:var(--body); line-height:1.45; margin-bottom:18px}
+  .side .try{display:inline-block; background:#111; color:#fff; border-radius:10px; padding:9px 16px; font-size:14px; font-weight:500; text-decoration:none; margin-bottom:38px}
+  .chgroup{margin-bottom:30px}
+  .chgroup h4{font-size:15.5px; color:var(--ink); font-weight:600; margin-bottom:12px}
+  .chgroup h4 .rn{color:var(--muted); font-weight:400; font-family:var(--mono); font-size:13px; margin-right:8px}
+  .chgroup ul{list-style:none}
+  .chgroup li{margin:9px 0}
+  .chgroup li a{text-decoration:none; font-size:15px; color:var(--body); display:flex; gap:10px; align-items:baseline}
+  .chgroup li a::before{content:""; width:13px; height:13px; border-radius:50%; border:2px solid rgba(10,37,64,.25); flex:none; position:relative; top:1px}
+  .chgroup li a:hover{color:var(--ink)}
+  .chgroup li a.cur{color:var(--ink); font-weight:600}
+  .chgroup li a.cur::before{border-color:var(--blue); background:var(--blue); box-shadow:inset 0 0 0 2.5px var(--bg)}
+  .pill{display:inline-block; font-size:13px; font-weight:500; color:var(--body); border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:4px 14px; margin-bottom:22px}
+  main h1{font-size:clamp(36px,4.4vw,54px); line-height:1.08; letter-spacing:-.02em; font-weight:500; color:var(--ink); margin-bottom:30px}
+  main .lede p{font-size:18.5px; color:var(--body); margin-bottom:20px; max-width:62ch}
+  .art{width:100%; border-radius:18px; display:block; margin:38px 0 10px; box-shadow:var(--shadow)}
+  article{padding:44px 0 6px; border-top:1px solid var(--line); margin-top:44px}
+  article:first-of-type{border-top:none; margin-top:26px}
+  article h2{font-size:27px; font-weight:600; color:var(--ink); letter-spacing:-.01em; margin-bottom:14px}
+  article p{margin-bottom:16px; max-width:68ch}
+  article ul{margin:0 0 16px 20px}
+  article li{margin:6px 0}
+  article a{color:var(--blue); text-decoration:none; font-weight:500}
+  .foot{max-width:1240px; margin:0 auto; width:94vw; padding:26px 0 44px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+  .foot a{color:var(--body); text-decoration:none; font-weight:500}
+  @media (max-width:860px){ .layout{grid-template-columns:1fr; gap:8px; padding-top:34px} .side{position:static} .topbar nav a:not(.btn){display:none} }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="wordmark" href="index.html">AI Lab <span>&middot; Experiments Journal</span></a>
+    <nav>
+      <a href="index.html#lab">The Lab</a>
+      <a href="index.html#film">The Film</a>
+      <a href="index.html#experiments">Experiments</a>
+      <a href="open-source.html">Open Source</a>
+      <a class="btn" href="index.html#guide">All chapters</a>
+    </nav>
+  </div>
+  <div class="layout">
+    <aside class="side">
+<p class="side-title">How to design an AI lab,<br>with Muse and the agents</p>
+<a class="try" href="index.html#experiments">Read the journal &rarr;</a>
+<div class="chgroup"><h4><span class="rn">(I)</span>Hardware</h4><ul>
+<li><a href="chapter-hardware.html#the-machine">The machine</a></li>
+<li><a href="chapter-hardware.html#bought">Bought for the lab</a></li>
+<li><a href="chapter-hardware.html#power">Power and recovery</a></li>
+<li><a href="chapter-hardware.html#setup">Setup day</a></li>
+</ul></div>
+<div class="chgroup"><h4><span class="rn">(II)</span>Software</h4><ul>
+<li><a href="#the-model" class="cur">The model</a></li>
+<li><a href="#the-harness">The harness</a></li>
+<li><a href="#the-queue">The queue and the trace store</a></li>
+<li><a href="#the-benchmark">The benchmark</a></li>
+</ul></div>
+<div class="chgroup"><h4><span class="rn">(III)</span>Design</h4><ul>
+<li><a href="chapter-design.html#one-door">One door</a></li>
+<li><a href="chapter-design.html#the-bridge">The bridge</a></li>
+<li><a href="chapter-design.html#the-attack">The attack</a></li>
+<li><a href="chapter-design.html#house-rules">House rules</a></li>
+</ul></div>
+</aside>
+    <main>
+      <span class="pill">Chapter II</span>
+      <h1>The software that thinks</h1>
+      <div class="lede"><p>The hardware is one machine. The software is three choices: one model, one harness, and one way of keeping score.</p>
+<p>All three were picked to keep the lab local and auditable. The model never leaves the building, the harness is open source, and every job writes its own story into a log that is never rewritten. This chapter takes them in order.</p></div>
+      <img class="art" src="media/ch-software.webp" alt="Pixel art of the lab's software: a glowing chip and a terminal of code">
+      <article id="the-model"><h2>The model</h2>
+<p>Qwen3-Coder-30B, served by Ollama on loopback only. It is the only model the workers get, and nothing is ever sent to a cloud model. Ollama is pinned to a 32K context, one loaded model at a time, kept warm around the clock.</p>
+<p>Why this model: it is the strongest coder that fits the machine's 36 GB with working room to spare, and its size is the honest constraint behind half the design. The harness review in the next article turns on it: a worker that assumes a 200K window will fail against a model serving 32K, no matter how good its features look.</p></article><article id="the-harness"><h2>The harness</h2>
+<p>Agent sessions run in Goose, an open-source harness with native Ollama support and a command line built to be driven by another agent. Muse writes a brief, Goose runs it in a named session, and the session name is the job's trace ID.</p>
+<p>The choice was made by formal review, not by trying what was popular. An independent architect compared three harnesses on failure modes: OpenCode waits as the fallback, behind a three-condition trigger, and a vendor CLI pointed at the local model was rejected outright, because the routing is unsupported and its context maths does not close at 32K. The full comparison is <a href="index.html#experiments">Experiment 002</a>.</p></article><article id="the-queue"><h2>The queue and the trace store</h2>
+<p>Every job travels one pipeline: intake, dispatch, run, verify, report. Muse takes the brief in, a worker runs it, the result is checked against the live system, and only then is anything claimed done.</p>
+<p>Each job gets one trace ID and appends its story to a JSONL log, one file per day. Append-only means the log is never rewritten: a failed run stays on the record next to the successful one, which is the same rule this journal keeps for itself.</p></article><article id="the-benchmark"><h2>The benchmark</h2>
+<p>One measurement is queued behind setup: the same briefs, run on the local model and on Amazon Nova, scored on tests passed, turns used, tool-call failures, wall-clock, and cost per brief.</p>
+<p>The point is to measure what local-only buys and what it costs, with numbers instead of vibes. It changes nothing by itself. If the gap is small, the lab stays local and the argument is over. If it is large, that is a fact worth knowing too. It is <a href="index.html#experiments">Experiment 004</a>, next in the queue.</p></article>
+    </main>
+  </div>
+  <div class="foot">
+    <span>AI Lab &middot; Experiments Journal</span>
+    <span><a href="index.html#guide">&larr; All chapters</a> &nbsp;&middot;&nbsp; Built solo, run by agents</span>
+  </div>
+</body>
+</html>
