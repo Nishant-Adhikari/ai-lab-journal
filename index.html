@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Lab — Experiments Journal</title>
 <meta name="description" content="A home AI lab for local agents: the infrastructure, the design decisions, and a running journal of experiments.">
+<script>document.documentElement.classList.add('js')</script>
 <style>
   :root{
     --bg:#F6F5F0; --panel:#FFFFFF; --line:#E5E3DE; --dash:#D8D8D8;
@@ -39,6 +40,9 @@
   .hero::before{display:none}
   .hero .topnav a.btn{color:#0A2540}
   .hero .topnav a.btn:hover{color:#000}
+
+  /* translucent nav bar over the hero art */
+  .hero .topbar{background:rgba(255,255,255,.55); backdrop-filter:blur(12px) saturate(1.25); -webkit-backdrop-filter:blur(12px) saturate(1.25); border:1px solid rgba(255,255,255,.55); border-radius:16px; padding:12px 20px; box-shadow:0 8px 28px rgba(10,37,64,.12)}
   .hero-in{position:relative; z-index:1; padding-bottom:96px}
   .hero header{padding-top:52px}
   .hero .wordmark{color:#0A2540}
@@ -158,6 +162,15 @@
   .timeline .exp.live::before{background:var(--blue); border-color:var(--blue); animation:pulse 1.8s ease-in-out infinite}
   .pill .dot.pulse{animation:pulse 1.6s ease-in-out infinite}
 
+  /* cofounder-style motion: hero rises in, sections reveal on scroll */
+  .hero-in > *{animation:riseIn .8s ease both}
+  .hero-in > *:nth-child(2){animation-delay:.08s}
+  .hero-in > *:nth-child(3){animation-delay:.16s}
+  .hero-in > *:nth-child(4){animation-delay:.24s}
+  @keyframes riseIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+  .js .rv{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease}
+  .js .rv.in{opacity:1; transform:none}
+
   /* house rules */
   .rule-rows{display:flex; flex-direction:column; gap:10px; max-width:900px}
   .rule{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:17px 22px; font-size:16px}
@@ -190,7 +203,7 @@
     .hero::before{display:none}
     section{margin-top:84px}
   }
-  @media (prefers-reduced-motion: reduce){ *{transition:none !important} .hero img.bg, .toast, .tdot.pulse{animation:none !important} .toast.t1{opacity:1} }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} .hero img.bg, .toast, .tdot.pulse, .hero-in > *{animation:none !important} .toast.t1{opacity:1} .js .rv{opacity:1 !important; transform:none !important} }
 </style>
 </head>
 <body>
@@ -210,7 +223,7 @@
 
   <header>
     <div class="eyebrow">Built solo · Run by agents</div>
-    <h1>A home lab where agents<br>do the work. <span class="grey">Every<br>experiment, on the record.</span></h1>
+    <h1>An AI lab where agents<br>do the work. <span class="grey">Every<br>experiment, on the record.</span></h1>
     <p class="sub">AI agents doing real work on a local model — no cloud, no rented GPUs. This page is the record: the infra, the decisions, every experiment.</p>
     <div class="cta-row">
       <a class="btn" href="#film">Watch the film — 2:08</a>
@@ -423,5 +436,12 @@
   </footer>
 
 </div>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target)}})},{threshold:.1});
+  document.querySelectorAll('.board, .card, .film-panel, .exp, .rules li').forEach(function(el){el.classList.add('rv'); io.observe(el)});
+})();
+</script>
 </body>
 </html>
