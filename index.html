@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Lab — Experiments Journal</title>
+<title>AI Lab · Experiments Journal</title>
 <meta name="description" content="A home AI lab for local agents: the infrastructure, the design decisions, and a running journal of experiments.">
 <script>document.documentElement.classList.add('js'); if('scrollRestoration' in history){history.scrollRestoration='manual'} if(!location.hash){window.scrollTo(0,0)}</script>
 <style>
@@ -276,7 +276,7 @@
     <div class="toast t3">
       <span class="tdot green"></span>
       <div class="tbody"><div class="ttop"><b>Agent 2 · Verify</b><span class="tpill done">Done</span></div>
-      <p>Tests green — report is in the journal</p></div>
+      <p>Tests green. The report is in the journal</p></div>
     </div>
   </div>
 </div>
@@ -291,7 +291,7 @@
   <div class="board" aria-label="How work flows through the lab">
     <div class="board-head">
       <h2>How work flows</h2>
-      <p>One pipeline for every job — intake to report, one trace ID throughout.</p>
+      <p>One pipeline for every job: intake to report, one trace ID throughout.</p>
     </div>
     <div class="cols">
       <div class="col">
@@ -299,7 +299,7 @@
         <div class="task">
           <span class="who">User task</span>
           <h3>The owner sets the job</h3>
-          <p>A goal, a bug, a question — stated once, in plain words.</p>
+          <p>A goal, a bug, a question, stated once, in plain words.</p>
         </div>
         <div class="task">
           <span class="who agent">Agent task</span>
@@ -312,7 +312,7 @@
         <div class="task">
           <span class="who agent">Agent task</span>
           <h3>Goose runs it, on the local model</h3>
-          <p>Reads the brief, edits code, runs the tests — inside the lab, on Qwen3-Coder-30B.</p>
+          <p>Reads the brief, edits code, runs the tests, inside the lab, on Qwen3-Coder-30B.</p>
         </div>
         <div class="task">
           <span class="who agent">Agent task</span>
@@ -325,12 +325,12 @@
         <div class="task">
           <span class="who approval">Agent requires approval</span>
           <h3>Anything leaving the house</h3>
-          <p>A publish, a deploy, a message sent — the owner approves it first, or it doesn't go.</p>
+          <p>A publish, a deploy, a message sent: the owner approves it first, or it doesn't go.</p>
         </div>
         <div class="task">
           <span class="who agent">Agent task</span>
           <h3>The report lands here</h3>
-          <p>Each finished experiment is written up in this journal — failures included.</p>
+          <p>Each finished experiment is written up in this journal, failures included.</p>
         </div>
       </div>
     </div>
@@ -339,28 +339,28 @@
   <section id="guide">
     <div class="guide-head">
       <h2>How to design an AI lab</h2>
-      <p>Read the guide, then watch the lab build itself — three chapters: the machine it runs on, the software that thinks, and the design that keeps it honest.</p>
+      <p>Read the guide, then watch the lab build itself. Three chapters: the machine it runs on, the software that thinks, and the design that keeps it honest.</p>
     </div>
     <div class="chapters">
       <a class="chapter" href="#lab">
         <div class="ch-t">Chapter 1<span>Hardware</span></div>
         <div class="ch-rule"></div>
         <div class="ch-mono">Chapter I</div>
-        <img src="media/ch-hardware.webp" alt="Pixel art of the lab's hardware — a small silver computer and monitor on a desk">
+        <img src="media/ch-hardware.webp" alt="Pixel art of the lab's hardware: a small silver computer and monitor on a desk">
         <div class="ch-link">Read this chapter (I)</div>
       </a>
       <a class="chapter" href="#lab">
         <div class="ch-t">Chapter 2<span>Software</span></div>
         <div class="ch-rule"></div>
         <div class="ch-mono">Chapter II</div>
-        <img src="media/ch-software.webp" alt="Pixel art of the lab's software — a glowing chip and a terminal of code">
+        <img src="media/ch-software.webp" alt="Pixel art of the lab's software: a glowing chip and a terminal of code">
         <div class="ch-link">Read this chapter (II)</div>
       </a>
       <a class="chapter" href="#experiments">
         <div class="ch-t">Chapter 3<span>Design</span></div>
         <div class="ch-rule"></div>
         <div class="ch-mono">Chapter III</div>
-        <img src="media/ch-design.webp" alt="Pixel art of the lab's design — a blueprint with a box-and-arrow diagram">
+        <img src="media/ch-design.webp" alt="Pixel art of the lab's design: a blueprint with a box-and-arrow diagram">
         <div class="ch-link">Read this chapter (III)</div>
       </a>
     </div>
@@ -368,9 +368,9 @@
 
   <section id="lab">
     <div class="sec-head">
-      <div class="eyebrow">1.0 — The Lab</div>
-      <h2>One machine, one door, one model. <span class="grey">Everything else follows.</span></h2>
-      <p>Four choices, made once. Everything else is a consequence.</p>
+      <div class="eyebrow">1.0 · The Lab</div>
+      <h2>One machine, one door, one model.</h2>
+      <p>Four choices, made once, and everything else follows from them.</p>
     </div>
     <div class="grid">
       <div class="card">
@@ -381,7 +381,7 @@
           <div class="metric"><div class="num">512 GB</div><div class="lbl">storage</div></div>
         </div>
         <h3>Mac Studio · M5 Max</h3>
-        <p>Headless, 24/7 — inference box, worker host, and trace store in one.</p>
+        <p>Headless, 24/7: inference box, worker host, and trace store in one.</p>
       </div>
       <div class="card">
         <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 4v3M14 4v3M10 17v3M14 17v3M4 10h3M4 14h3M17 10h3M17 14h3"/></svg></div>
@@ -391,13 +391,13 @@
           <div class="metric"><div class="num">32K</div><div class="lbl">context served</div></div>
         </div>
         <h3>Qwen3-Coder-30B via Ollama</h3>
-        <p>Served by Ollama on loopback only — the workers' only brain. Nothing is ever sent to a cloud model.</p>
+        <p>Served by Ollama on loopback only. It is the only model the workers get, and nothing is ever sent to a cloud model.</p>
       </div>
       <div class="card">
         <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9.5l3.2 2.7L7 14.9M12.8 15.2H17"/></svg></div>
         <div class="tag">Agent harness</div>
         <h3>Goose</h3>
-        <p>Open-source agent sessions: read the brief, edit code, run tests, write the handover. Chosen by formal review — Experiment 002.</p>
+        <p>Open-source agent sessions: read the brief, edit code, run tests, write the handover. Chosen by formal review. See Experiment 002.</p>
       </div>
       <div class="card">
         <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><path d="M7.3 16.2C10.5 12.8 13.2 10 16.2 7.3" stroke-dasharray="3 3.2"/></svg></div>
@@ -409,22 +409,22 @@
         <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.8" rx="7" ry="2.9"/><path d="M5 5.8v12.4c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9V5.8"/><path d="M5 12c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9"/></svg></div>
         <div class="tag">Memory of work</div>
         <h3>Append-only trace store</h3>
-        <p>Every job gets one trace ID and appends its story — intake, dispatch, run, verification, report — to a log that is never rewritten.</p>
+        <p>Every job gets one trace ID and appends its story (intake, dispatch, run, verification, report) to a log that is never rewritten.</p>
       </div>
       <div class="card">
         <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 3.2v4h-4"/></svg></div>
         <div class="tag">Resilience</div>
         <h3>Survives a power cut alone</h3>
-        <p>After an outage it boots, logs in, and restores the whole lab — nobody at the console. Final setup step: pull the plug and prove it.</p>
+        <p>After an outage it boots, logs in, and restores the whole lab. Nobody sits at the console. Final setup step: pull the plug and prove it.</p>
       </div>
     </div>
   </section>
 
   <section id="film">
     <div class="sec-head">
-      <div class="eyebrow">2.0 — The Film</div>
-      <h2>The whole lab, in two minutes. <span class="grey">Design, bridge, pipeline, resurrection.</span></h2>
-      <p>One entry point, one machine, one bridge, a local mind, agent hands — and a lab that resurrects itself after a power cut.</p>
+      <div class="eyebrow">2.0 · The Film</div>
+      <h2>The whole lab, in two minutes. <span class="grey">From the design to the power-cut recovery.</span></h2>
+      <p>The film walks the whole design: one entry point, one bridge, the local model, the agents, and a lab that restarts itself after a power cut.</p>
     </div>
     <div class="film-panel">
       <video controls preload="metadata" src="media/ai-lab-explainer.mp4"></video>
@@ -437,57 +437,57 @@
 
   <section id="experiments">
     <div class="sec-head">
-      <div class="eyebrow">3.0 — Experiments</div>
+      <div class="eyebrow">3.0 · Experiments</div>
       <h2>Logged as they conclude. <span class="grey">Failures stay on the record.</span></h2>
-      <p>The agent queue sits on top — next job first, then the one running — and below it the record, newest to oldest: what was tried, what the evidence said, the verdict it earned.</p>
+      <p>The agent queue sits on top: next job first, then the one running. Below it, the record, newest to oldest: what was tried, what the evidence said, the verdict it earned.</p>
     </div>
 
     <div class="timeline">
 
     <article class="exp">
       <div class="meta">
-        <span class="eyebrow" style="margin:0">Experiment 004 — Agent Queue · Next up</span>
+        <span class="eyebrow" style="margin:0">Experiment 004 · Agent Queue · Next up</span>
         <span class="pill"><span class="dot"></span>Queued</span>
       </div>
       <h3>Local vs cloud, measured: Qwen3-Coder-30B vs Amazon Nova</h3>
-      <p class="body">Same briefs, both engines, scored on tests passed, turns, tool-call failures, wall-clock, cost. A measurement, not a migration — knowing what local-only buys, and what it costs.</p>
+      <p class="body">Same briefs, both engines, scored on tests passed, turns, tool-call failures, wall-clock, cost. The point is to measure what local-only buys and what it costs.</p>
     </article>
 
     <article class="exp live">
       <div class="meta">
-        <span class="eyebrow" style="margin:0">Experiment 003 — Setup · The agent queue's current job</span>
+        <span class="eyebrow" style="margin:0">Experiment 003 · Setup · The agent queue's current job</span>
         <span class="pill blue"><span class="dot pulse"></span>In progress</span>
       </div>
       <h3>Day-one setup + the ten-case spike</h3>
-      <p class="body">The queue is on it: bring the Studio up by the runbook, then ten spike cases — three adversarial: a self-contradictory brief, a mid-run kill −9, a quoting-torture file that must survive byte-identical. Ends with the power-cut test.</p>
+      <p class="body">The queue is on it: bring the Studio up by the runbook, then run ten spike cases. Three are adversarial: a self-contradictory brief, a mid-run kill -9, and a quoting-torture file that must survive byte-identical. It ends with the power-cut test.</p>
     </article>
 
     <article class="exp done">
       <div class="meta">
-        <span class="eyebrow" style="margin:0">Experiment 002 — Decision · Dec 6, 2026</span>
+        <span class="eyebrow" style="margin:0">Experiment 002 · Decision · Dec 6, 2026</span>
         <span class="pill green"><span class="dot"></span>Completed</span>
       </div>
       <h3>Choosing the agent harness: Goose vs OpenCode vs Claude Code on a local model</h3>
       <p class="body">An independent architect compared three worker harnesses on failure modes, not features: Does it presume a 200K window the local model doesn't have? Can a vendor update revoke it overnight? Can every network claim be audited in source?</p>
-      <div class="verdict"><b>Verdict —</b> Goose: native Ollama support, a CLI built to be driven by another agent, fully open source. OpenCode waits as fallback, behind a three-condition trigger. A vendor CLI on a local model was rejected — unsupported, and its context maths doesn't close at 32K.</div>
+      <div class="verdict"><b>Verdict:</b> Goose has native Ollama support and a CLI built to be driven by another agent, and it is fully open source. OpenCode waits as the fallback, behind a three-condition trigger. A vendor CLI on a local model was rejected: unsupported, and its context maths does not close at 32K.</div>
     </article>
 
     <article class="exp done">
       <div class="meta">
-        <span class="eyebrow" style="margin:0">Experiment 001 — Design · Dec 5–6, 2026</span>
+        <span class="eyebrow" style="margin:0">Experiment 001 · Design · Dec 5-6, 2026</span>
         <span class="pill green"><span class="dot"></span>Completed</span>
       </div>
-      <h3>Designing the lab — and letting an architect attack it</h3>
-      <p class="body">Two formal adversarial reviews: 23 findings, then six must-fixes — including a real contradiction (disk encryption vs unattended reboot, resolved for self-recovery) and a “tunnel” the chosen tech can't actually build. Final design: 20 components, 23 connections, zero cloud.</p>
-      <div class="verdict"><b>Verdict —</b> Build, with the must-fixes — all six applied. Design, reviews, and runbook are version-controlled; setup is next.</div>
+      <h3>Designing the lab, and letting an architect attack it</h3>
+      <p class="body">Two formal adversarial reviews: 23 findings, then six must-fixes, including a real contradiction (disk encryption vs unattended reboot, resolved for self-recovery) and a “tunnel” the chosen tech can't actually build. Final design: 20 components, 23 connections, zero cloud.</p>
+      <div class="verdict"><b>Verdict:</b> Build, with the must-fixes. All six applied. Design, reviews, and runbook are version-controlled; setup is next.</div>
       <div class="diagram">
         <iframe src="media/architecture.html" title="AI Lab architecture diagram" loading="lazy"></iframe>
-        <div class="dcap">The design the architect attacked — 20 components, 23 connections, one bridge. <a href="media/architecture.html" target="_blank" rel="noopener">Open the full diagram ↗</a></div>
+        <div class="dcap">The design the architect attacked: 20 components, 23 connections, one bridge. <a href="media/architecture.html" target="_blank" rel="noopener">Open the full diagram ↗</a></div>
       </div>
       <div class="bought">
         <div class="bought-h">Bought for the lab</div>
-        <div class="brow"><span class="bname">Mac Studio · M5 Max</span><span class="bnote">36 GB memory · 512 GB storage — the machine the whole lab runs on.</span></div>
-        <div class="brow"><span class="bname">StackChan K151</span><span class="bnote">Voice upgrade — later, in Phase 2.</span></div>
+        <div class="brow"><span class="bname">Mac Studio · M5 Max</span><span class="bnote">36 GB memory · 512 GB storage. The machine the whole lab runs on.</span></div>
+        <div class="brow"><span class="bname">StackChan K151</span><span class="bnote">Voice upgrade, later, in Phase 2.</span></div>
       </div>
     </article>
     </div>
@@ -495,14 +495,14 @@
 
   <section id="rules">
     <div class="sec-head">
-      <div class="eyebrow">4.0 — House Rules</div>
+      <div class="eyebrow">4.0 · House Rules</div>
       <h2>Four rules the lab runs on.</h2>
     </div>
     <div class="rule-rows">
       <div class="rule"><b>Local means local.</b> Agent work runs on the lab's own model. If a tool can't prove that, it doesn't join the lab.</div>
       <div class="rule"><b>One door.</b> A single bridge in, everything else loopback. Simplicity is the security model.</div>
-      <div class="rule"><b>Verify, then claim.</b> Nothing is “done” until it has been checked against the live system — a lesson this journal applies to itself.</div>
-      <div class="rule"><b>This page is the story, not the keys.</b> Infrastructure is described at the level you'd find in a conference talk. Operational details — network addresses, account names, credentials — never appear here.</div>
+      <div class="rule"><b>Verify, then claim.</b> Nothing is “done” until it has been checked against the live system, and this journal holds itself to the same rule.</div>
+      <div class="rule"><b>This page is the story, not the keys.</b> Infrastructure is described at the level you'd find in a conference talk. Operational details (network addresses, account names, credentials) never appear here.</div>
     </div>
   </section>
 
