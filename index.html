@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Lab — Experiments Journal</title>
+<meta name="description" content="A home AI lab for local agents: the infrastructure, the design decisions, and a running journal of experiments.">
+<style>
+  :root{
+    --bg:#0A0E27; --panel:#111736; --panel2:#0D1230; --line:#232B57;
+    --text:#E8EAF6; --muted:#9AA3C7; --accent:#4CC9F0; --accent2:#F72585; --ok:#2EE6A8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px 80px}
+  header{padding:72px 0 40px; text-align:left}
+  .kicker{color:var(--accent); letter-spacing:.22em; font-size:12px; font-weight:700; text-transform:uppercase}
+  h1{font-size:52px; line-height:1.08; margin:14px 0 16px; font-weight:800}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .sub{color:var(--muted); font-size:19px; max-width:720px}
+  .badges{margin-top:26px; display:flex; flex-wrap:wrap; gap:10px}
+  .badge{border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:6px 14px; font-size:13px; color:var(--text)}
+  .badge b{color:var(--accent)}
+  section{margin-top:56px}
+  h2{font-size:26px; margin-bottom:6px}
+  .secsub{color:var(--muted); margin-bottom:22px; max-width:760px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px}
+  .card h3{font-size:16px; margin-bottom:6px}
+  .card p{color:var(--muted); font-size:14.5px}
+  .card .tag{display:inline-block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; font-weight:700}
+  .pipe{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 4px}
+  .stage{background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px 16px; font-weight:600; font-size:15px}
+  .arrow{color:var(--accent); font-weight:800}
+  .exp{border-left:3px solid var(--accent); background:var(--panel); border-radius:0 14px 14px 0; padding:22px 24px; margin-bottom:16px}
+  .exp .meta{color:var(--muted); font-size:13px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px}
+  .exp h3{font-size:20px; margin-bottom:8px}
+  .exp p{color:var(--muted); font-size:15px}
+  .exp p + p{margin-top:8px}
+  .exp .verdict{color:var(--text); background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-top:12px; font-size:14.5px}
+  .verdict b{color:var(--ok)}
+  video{width:100%; border-radius:14px; border:1px solid var(--line); background:#000}
+  .rules li{margin:0 0 10px 20px; color:var(--muted)}
+  .rules b{color:var(--text)}
+  footer{margin-top:72px; border-top:1px solid var(--line); padding-top:24px; color:var(--muted); font-size:14px}
+  a{color:var(--accent)}
+  @media (max-width:640px){ h1{font-size:38px} header{padding-top:48px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">Nishant Adhikari · Home AI Lab</div>
+    <h1>The AI Lab<br><span class="grad">Experiments Journal</span></h1>
+    <p class="sub">A home lab where AI agents do real work on local models — no cloud, no rented GPUs, nobody else's computer. This page is the public record: the infrastructure, the design decisions, and every experiment, logged as it runs.</p>
+    <div class="badges">
+      <span class="badge">Status: <b>Design final · Setup next</b></span>
+      <span class="badge">Models: <b>100% local</b></span>
+      <span class="badge">Cloud fallback: <b>None, by design</b></span>
+    </div>
+  </header>
+
+  <section>
+    <h2>The Lab</h2>
+    <p class="secsub">One always-on machine, one way in, one model, one pipeline. Everything else is a consequence of those four choices.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Compute</span>
+        <h3>Mac Studio · M5 Max</h3>
+        <p>36 GB unified memory, 512 GB storage. Runs headless, 24/7, as the lab's only machine — inference box, worker host, and trace store in one.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Model</span>
+        <h3>Qwen3-Coder-30B via Ollama</h3>
+        <p>A 30B coding model served locally by Ollama on loopback only. It is the workers' only brain — nothing is ever sent to a cloud model.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Agent harness</span>
+        <h3>Goose</h3>
+        <p>Open-source agent sessions execute the work: read the brief, edit code, run tests, write the handover. Chosen after a formal architecture review (see Experiment 002).</p>
+      </div>
+      <div class="card">
+        <span class="tag">The one bridge</span>
+        <h3>Tailscale SSH</h3>
+        <p>The lab has exactly one door, and it is not on the public internet: a Tailscale SSH connection. No open ports, no key files, no second way in.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Memory of work</span>
+        <h3>Append-only trace store</h3>
+        <p>Every job gets one trace ID and appends its story — intake, dispatch, run, verification, report — to a JSONL log that is never rewritten.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Resilience</span>
+        <h3>Survives a power cut alone</h3>
+        <p>After an outage the machine boots, logs itself in, and restores the whole lab with nobody at the console. The final setup step is literally pulling the plug to prove it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How work flows</h2>
+    <p class="secsub">Every job — a code fix, a research task, a build — rides the same five-stage pipeline, so any piece of work can be traced end to end.</p>
+    <div class="pipe">
+      <span class="stage">Intake</span><span class="arrow">→</span>
+      <span class="stage">Dispatch</span><span class="arrow">→</span>
+      <span class="stage">Agent Run</span><span class="arrow">→</span>
+      <span class="stage">Verify</span><span class="arrow">→</span>
+      <span class="stage">Report</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>The whole lab, in two minutes</h2>
+    <p class="secsub">The full architecture, walked end to end: one entry point, one machine, one bridge, a local mind, agent hands, a five-stage pipeline, a memory that is never rewritten — and a lab that resurrects itself after a power cut.</p>
+    <video controls preload="metadata" src="media/ai-lab-explainer.mp4"></video>
+    <p class="secsub" style="margin-top:14px">Deep dive: <a href="media/tailscale-ssh-explainer.mp4">why Tailscale + SSH</a> — the 81-second explainer on the bridge alone.</p>
+  </section>
+
+  <section>
+    <h2>Experiments</h2>
+    <p class="secsub">Newest first. Each entry is written when the experiment concludes — results, including the failures, stay on the record.</p>
+
+    <div class="exp">
+      <div class="meta">Experiment 002 · Dec 6, 2026 · Decision</div>
+      <h3>Choosing the agent harness: Goose vs OpenCode vs Claude Code on a local model</h3>
+      <p>An independent architect reviewed three ways to run the lab's workers. The deciding factors were not features but failure modes: does the tool presume a 200K context window the local model doesn't have? Can a vendor update revoke the setup on an unattended machine? Can every network claim be audited in source?</p>
+      <div class="verdict"><b>Verdict:</b> Goose is the harness — native Ollama support, a CLI built to be driven by another agent, fully open source. OpenCode is the designated fallback, behind a written three-condition trigger. Routing a vendor CLI to a local model was rejected: officially unsupported, and its context arithmetic doesn't close at 32K.</div>
+    </div>
+
+    <div class="exp">
+      <div class="meta">Experiment 001 · Dec 5–6, 2026 · Design</div>
+      <h3>Designing the lab — and letting an architect attack it</h3>
+      <p>The architecture went through two formal adversarial reviews: 23 findings in round one, six must-fixes in round two — including a genuine contradiction (disk encryption vs unattended reboot) that the owner resolved in favour of self-recovery, and a "tunnel" in the diagram that the chosen technology cannot actually deliver. The final design: 20 components, 23 connections, zero cloud dependencies.</p>
+      <div class="verdict"><b>Verdict:</b> Build, with the must-fixes — all six applied. The design, both reviews, and the full setup runbook are version-controlled; setup is the next experiment.</div>
+    </div>
+
+    <div class="exp">
+      <div class="meta">Up next · Planned</div>
+      <h3>Day-one setup + the ten-case spike</h3>
+      <p>Bring the Studio up by the runbook, then put the harness through ten cases — including three adversarial ones: a self-contradictory brief, a mid-run kill -9, and a quoting-torture file that must survive byte-identical. Ends with the power-cut test.</p>
+    </div>
+
+    <div class="exp">
+      <div class="meta">Up next · Planned</div>
+      <h3>Local vs cloud, measured: Qwen3-Coder-30B vs Amazon Nova</h3>
+      <p>The same briefs, both engines, scored on tests passed, turns used, tool-call failures, wall-clock, and cost. A measurement, not a migration — the lab stays local; this is about knowing exactly what that choice buys and what it costs.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>House rules</h2>
+    <ul class="rules">
+      <li><b>Local means local.</b> Agent work runs on the lab's own model. If a tool can't prove that, it doesn't join the lab.</li>
+      <li><b>One door.</b> A single bridge in, everything else loopback. Simplicity is the security model.</li>
+      <li><b>Verify, then claim.</b> Nothing is "done" until it has been checked against the live system — a lesson this journal applies to itself.</li>
+      <li><b>This page is the story, not the keys.</b> Infrastructure is described at the level you'd find in a conference talk. Operational details — network addresses, account names, credentials — never appear here.</li>
+    </ul>
+  </section>
+
+  <footer>
+    AI Lab Experiments Journal · Built and run by Nishant Adhikari · Entries are added as experiments conclude.
+  </footer>
+
+</div>
+</body>
+</html>
