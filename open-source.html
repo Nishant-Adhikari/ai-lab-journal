@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Source — AI Lab · Experiments Journal</title>
+<meta name="description" content="Open-source contributions by Nishant Adhikari: pull requests merged upstream and credited in release notes — starting with VEX 0.1.4.">
+<style>
+  :root{
+    --bg:#F6F5F0; --panel:#FFFFFF; --line:#E5E3DE; --dash:#D8D8D8;
+    --ink:#1A1A1A; --body:#55585E; --muted:#8A8A8A;
+    --blue:#2F7DE1; --green-bg:#E6F4EA; --green:#1E7A34;
+    --amber-bg:#FFF3D6; --amber:#8A5A00; --grey-bg:#F0F0F0;
+    --shadow:0 1px 2px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.05);
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--bg); color:var(--body); font-family:var(--sans); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 28px 90px}
+  a{color:var(--ink); text-decoration-color:#C9C7BF; text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--ink)}
+  :focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+
+  /* top bar */
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:26px 0 0}
+  .wordmark{font-family:var(--serif); font-size:27px; color:var(--ink); letter-spacing:.01em}
+  .wordmark span{color:var(--muted)}
+  .topnav{display:flex; align-items:center; gap:22px; font-size:14.5px}
+  .topnav a{color:var(--body); text-decoration:none}
+  .topnav a:hover{color:var(--ink)}
+  .btn{display:inline-block; background:#111; color:#fff; border-radius:999px; padding:10px 20px; font-size:14.5px; font-weight:500; text-decoration:none; box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  .btn:hover{background:#000; color:#fff}
+
+  /* hero — full-bleed pixel landscape, hard cut to cream below */
+  .hero{position:relative; overflow:hidden; background:#3B8EE8}
+  .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 100%; image-rendering:pixelated; animation:drift 38s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:scale(1)}to{transform:scale(1.055) translateY(-5px)}}
+  .hero::before{display:none}
+  .hero .topnav a.btn{color:#0A2540}
+  .hero .topnav a.btn:hover{color:#000}
+
+  /* translucent nav bar over the hero art */
+  .hero .topbar{background:rgba(255,255,255,.55); backdrop-filter:blur(12px) saturate(1.25); -webkit-backdrop-filter:blur(12px) saturate(1.25); border:1px solid rgba(255,255,255,.55); border-radius:16px; padding:12px 20px; box-shadow:0 8px 28px rgba(10,37,64,.12)}
+  .hero-in{position:relative; z-index:1; padding-bottom:96px}
+  .hero header{padding-top:52px}
+  .hero .wordmark{color:#0A2540}
+  .hero .wordmark span{color:rgba(10,37,64,.52)}
+  .hero .topnav a{color:rgba(10,37,64,.78)}
+  .hero .topnav a:hover{color:#0A2540}
+  .hero .btn{background:#fff; color:#0A2540; box-shadow:0 1px 2px rgba(0,0,0,.18)}
+  .hero .btn:hover{background:#fff; color:#000}
+  .hero .eyebrow{color:rgba(10,37,64,.62)}
+  .hero h1{color:#0A2540; text-shadow:0 1px 18px rgba(255,255,255,.38)}
+  .hero h1 .grey{color:rgba(10,37,64,.45)}
+  .hero .sub{color:rgba(10,37,64,.82); text-shadow:0 1px 14px rgba(255,255,255,.42)}
+  .hero .cta-link{color:#0A2540; text-decoration-color:rgba(10,37,64,.4)}
+
+  /* agent notification toasts — the laptop ↔ lab loop, live */
+  .toasts{position:absolute; right:4vw; bottom:42px; width:332px; z-index:2; display:grid}
+  .toast{grid-area:1/1; display:flex; gap:11px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 32px rgba(10,37,64,.16); padding:13px 16px; opacity:0; animation:toastCycle 12s ease-in-out infinite}
+  .toast.t2{animation-delay:4s}
+  .toast.t3{animation-delay:8s}
+  @keyframes toastCycle{0%{opacity:0; transform:translateY(12px)}5%{opacity:1; transform:translateY(0)}29%{opacity:1; transform:translateY(0)}33.5%{opacity:0; transform:translateY(-10px)}100%{opacity:0; transform:translateY(-10px)}}
+  .tdot{width:9px; height:9px; border-radius:50%; margin-top:5px; flex:none}
+  .tdot.blue{background:var(--blue)}
+  .tdot.green{background:#2E9E4F}
+  .tdot.pulse{animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,158,79,.35)}50%{box-shadow:0 0 0 6px rgba(46,158,79,0)}}
+  .tbody{flex:1}
+  .ttop{display:flex; justify-content:space-between; align-items:center; gap:10px}
+  .ttop b{font-size:14px; color:var(--ink); font-weight:600}
+  .toast p{font-size:13.5px; color:var(--body); margin-top:1px; line-height:1.45}
+  .tpill{font-size:10.5px; font-weight:600; border-radius:999px; padding:2.5px 9px; white-space:nowrap}
+  .tpill.sent{background:#EAF1FC; color:var(--blue)}
+  .tpill.run, .tpill.done{background:var(--green-bg); color:var(--green)}
+
+  /* hero */
+  header{padding:84px 0 30px; max-width:900px}
+  .eyebrow{font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:22px}
+  h1{font-size:60px; line-height:1.05; letter-spacing:-.02em; font-weight:500; color:var(--ink)}
+  h1 .grey{color:#9A9A9A}
+  .sub{margin-top:24px; font-size:19px; max-width:700px}
+  .cta-row{margin-top:32px; display:flex; align-items:center; gap:22px; flex-wrap:wrap}
+  .cta-row .btn{font-size:15.5px; padding:12px 24px}
+  .cta-link{font-size:15.5px; font-weight:500}
+  .badges{margin-top:38px; display:flex; flex-wrap:wrap; gap:10px}
+  .pill{display:inline-flex; align-items:center; gap:7px; border-radius:999px; padding:6px 14px; font-size:13px; font-weight:500; border:1px solid var(--line); background:var(--panel); color:var(--body)}
+  .pill .dot{width:8px; height:8px; border-radius:50%; background:var(--muted)}
+  .pill.green{background:var(--green-bg); border-color:transparent; color:var(--green)}
+  .pill.green .dot{background:#2E9E4F}
+  .pill.amber{background:var(--amber-bg); border-color:transparent; color:var(--amber)}
+  .pill.amber .dot{background:#D9930D}
+  .pill.blue{background:#EAF1FC; border-color:transparent; color:var(--blue)}
+  .pill.blue .dot{background:var(--blue)}
+
+  /* the board — how work flows */
+  .board{background:var(--panel); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:30px 32px 34px; margin-top:54px}
+  .board-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:6px}
+  .board-head h2{font-size:21px; font-weight:500; color:var(--ink); letter-spacing:-.01em}
+  .board-head p{font-size:14.5px; color:var(--muted)}
+  .cols{display:grid; grid-template-columns:1fr 1fr 1fr; margin-top:18px}
+  .col{padding:0 22px}
+  .col:first-child{padding-left:0}
+  .col:last-child{padding-right:0}
+  .col + .col{border-left:1px dashed var(--dash)}
+  .col-head{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; font-weight:600; margin-bottom:16px}
+  .col-head .n{letter-spacing:0; font-weight:500}
+  .task{background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,.04); padding:14px 16px 15px; position:relative}
+  .task + .task{margin-top:22px}
+  .task + .task::before{content:""; position:absolute; left:26px; top:-22px; height:22px; border-left:2px dashed #B9D2F5}
+  .task .who{display:inline-block; font-size:10.5px; font-weight:600; letter-spacing:.04em; border-radius:999px; padding:3px 9px; margin-bottom:8px; background:var(--grey-bg); color:#6B6B6B; border:1px solid var(--line)}
+  .task .who.agent{background:#EAF1FC; color:var(--blue); border-color:transparent}
+  .task .who.approval{background:var(--amber-bg); color:var(--amber); border-color:transparent}
+  .task h3{font-size:15px; font-weight:500; color:var(--ink); line-height:1.35}
+  .task p{font-size:13.5px; color:var(--muted); line-height:1.5; margin-top:4px}
+
+  /* sections */
+  section{margin-top:120px}
+  .sec-head{max-width:760px; margin-bottom:38px}
+  .sec-head h2{font-size:42px; line-height:1.12; letter-spacing:-.02em; font-weight:500; color:var(--ink); margin-top:14px}
+  .sec-head h2 .grey{color:#9A9A9A}
+  .sec-head p{margin-top:14px; font-size:17.5px}
+
+  /* lab grid + metric tiles */
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:26px 26px 24px}
+  .card .tag{font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:12px}
+  .card h3{font-size:18px; font-weight:500; color:var(--ink); letter-spacing:-.01em; margin-bottom:8px}
+  .cicon{width:38px; height:38px; border:1px solid var(--line); border-radius:11px; background:#FBFBF8; display:grid; place-items:center; color:var(--ink); margin-bottom:14px}
+  .cicon svg{width:20px; height:20px}
+  .card p{font-size:15px; line-height:1.6}
+  .metrics{display:flex; gap:0; margin:4px 0 14px}
+  .metric{padding-right:22px}
+  .metric + .metric{border-left:1px solid var(--line); padding-left:22px}
+  .metric .num{font-size:34px; font-weight:500; color:var(--ink); letter-spacing:-.01em; font-variant-numeric:tabular-nums; line-height:1.1}
+  .metric .lbl{font-size:12.5px; color:var(--muted); margin-top:2px}
+
+  /* film */
+  .film-panel{background:var(--panel); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:22px}
+  video{width:100%; display:block; border-radius:12px; background:#000}
+  .film-cap{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:18px 6px 4px}
+  .film-cap p{font-size:15px}
+  .film-cap a{font-weight:500; white-space:nowrap}
+
+  /* experiments */
+  .exp{padding:44px 0; border-top:1px solid var(--line)}
+  .exp:first-of-type{border-top:none; padding-top:6px}
+  .exp .meta{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+  .exp h3{font-size:30px; line-height:1.2; letter-spacing:-.015em; font-weight:500; color:var(--ink); max-width:820px}
+  .exp .body{margin-top:14px; max-width:760px; font-size:16.5px}
+  .verdict{margin-top:20px; max-width:820px; background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:18px 22px; font-size:15.5px; color:var(--body)}
+  .verdict b{color:var(--ink)}
+
+  /* experiments timeline — one rail, status nodes */
+  .timeline{position:relative}
+  .timeline::before{content:""; position:absolute; left:9px; top:18px; bottom:18px; width:2px; background:var(--line); border-radius:2px}
+  .timeline .exp{border-top:none; padding:30px 0; padding-left:46px; position:relative}
+  .timeline .exp:first-of-type{padding-top:10px}
+  .timeline .exp::before{content:""; position:absolute; left:2px; top:36px; width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid #C9C7BF; z-index:1}
+  .timeline .exp:first-of-type::before{top:16px}
+  .timeline .exp.done::before{background:#2E9E4F; border-color:#2E9E4F}
+  .timeline .exp.live::before{background:var(--blue); border-color:var(--blue); animation:pulse 1.8s ease-in-out infinite}
+  .pill .dot.pulse{animation:pulse 1.6s ease-in-out infinite}
+
+  /* cofounder-style motion: hero rises in, sections reveal on scroll */
+  .hero-in > *{animation:riseIn .8s ease both}
+  .hero-in > *:nth-child(2){animation-delay:.08s}
+  .hero-in > *:nth-child(3){animation-delay:.16s}
+  .hero-in > *:nth-child(4){animation-delay:.24s}
+  @keyframes riseIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+  .js .rv{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease}
+  .js .rv.in{opacity:1; transform:none}
+
+  /* house rules */
+  .rule-rows{display:flex; flex-direction:column; gap:10px; max-width:900px}
+  .rule{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:17px 22px; font-size:16px}
+  .rule b{color:var(--ink); font-weight:500}
+
+  footer{margin-top:120px; border-top:1px solid var(--line); padding-top:28px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+  footer .wordmark{font-size:21px}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr}
+    .col{padding:0}
+    .col + .col{border-left:none; border-top:1px dashed var(--dash); margin-top:26px; padding-top:24px}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    h1{font-size:40px}
+    header{padding-top:52px}
+    .sec-head h2{font-size:32px}
+    .exp h3{font-size:24px}
+    .grid{grid-template-columns:1fr}
+    .topnav a:not(.btn){display:none}
+    .topbar{align-items:flex-start}
+    .wordmark{font-size:22px; line-height:1.25}
+    .topnav .btn{white-space:nowrap; padding:8px 15px; font-size:13.5px; flex:none}
+    .hero{display:flex; flex-direction:column; background:linear-gradient(180deg,#AED6F5,#E6F2FC)}
+    .hero-in{order:1; padding-bottom:30px}
+    .toasts{order:2; position:static; width:auto; margin:0 28px 26px}
+    .hero img.bg{order:3; position:relative; inset:auto; width:100%; height:250px; object-position:50% 100%}
+    .hero::before{display:none}
+    section{margin-top:84px}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} .hero img.bg, .toast, .tdot.pulse, .hero-in > *{animation:none !important} .toast.t1{opacity:1} .js .rv{opacity:1 !important; transform:none !important} }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="topbar" style="padding-top:26px">
+    <a class="wordmark" href="index.html" style="text-decoration:none">AI Lab <span>· Experiments Journal</span></a>
+    <nav class="topnav">
+      <a href="index.html#lab">The Lab</a>
+      <a href="index.html#film">The Film</a>
+      <a href="index.html#experiments">Experiments</a>
+      <a href="open-source.html" aria-current="page" style="color:var(--ink); font-weight:600">Open Source</a>
+      <a class="btn" href="index.html#experiments">Read the latest</a>
+    </nav>
+  </div>
+
+  <header style="padding:72px 0 8px">
+    <div class="eyebrow">Open Source · Contributions</div>
+    <h1 style="font-size:clamp(38px,4.6vw,58px); line-height:1.06; letter-spacing:-.02em; font-weight:500; color:var(--ink)">Merged upstream. <span style="color:#9A978C">Credited in the release.</span></h1>
+    <p style="margin-top:20px; font-size:18px; line-height:1.6; color:var(--body); max-width:640px">Work done outside the lab, in public — pull requests merged into other people's products, and the release notes that say so.</p>
+  </header>
+
+  <section style="padding:44px 0 30px">
+    <article class="exp" style="border-top:none; padding-top:6px">
+      <div class="meta">
+        <span class="eyebrow" style="margin:0">VEX · Release 0.1.4 · Jul 19, 2026</span>
+        <span class="pill green"><span class="dot"></span>Merged + credited</span>
+      </div>
+      <h3 style="font-size:clamp(24px,2.6vw,32px)">VEX — the community release that closed the board to zero</h3>
+      <p class="body">VEX is an AI trading agent that holds your keys and runs missions — composer in front, trade accounting underneath. Release 0.1.4, "Every open community report, resolved," triaged every open pull request and issue back to #1 and closed the board to zero. Two pieces of that release carry this name:</p>
+      <p class="body"><b style="color:var(--ink)">PR #39 — merged directly.</b> No rework, no rewrite: the change landed as authored.</p>
+      <p class="body"><b style="color:var(--ink)">The accounting discipline behind the registry work.</b> The release's trade-accounting overhaul made wrapped native record as native on every chain — Uniswap and KyberSwap now classify by economics, not tool name — with a fail-closed wrapped-native registry covering all 19 aggregator chains, every address verified on-chain before it shipped.</p>
+      <div class="verdict"><b>Credited —</b> in the release's own words: "Nishant-Adhikari · #39 merged directly, and the accounting discipline behind the registry work." — <a href="https://projectvex.ai/news/v0-1-4">VEX 0.1.4 release notes</a>, Community section.</div>
+      <p class="body" style="margin-top:16px"><a href="https://projectvex.ai/news/v0-1-4">Read the 0.1.4 release notes</a> · <a href="https://projectvex.ai">projectvex.ai</a></p>
+    </article>
+    <p style="color:var(--muted); font-size:15px; padding:6px 0 30px">More entries land here as they ship — merged, credited, on the record.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="topbar" style="margin-bottom:14px">
+      <span class="wordmark" style="font-size:22px">AI Lab <span>· Experiments Journal</span></span>
+      <nav class="topnav">
+        <a href="index.html#lab">The Lab</a>
+        <a href="index.html#film">The Film</a>
+        <a href="index.html#experiments">Experiments</a>
+        <a href="open-source.html">Open Source</a>
+      </nav>
+    </div>
+    <p>Built solo, run by agents — a home lab journal. Talk level only: no addresses, no hostnames, no keys.</p>
+  </div>
+</footer>
+</body>
+</html>
