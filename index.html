@@ -17,7 +17,8 @@
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box; margin:0; padding:0}
-  body{background:var(--bg); background-image:linear-gradient(rgba(10,37,64,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(10,37,64,.05) 1px, transparent 1px); background-size:56px 56px; color:var(--body); font-family:var(--sans); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+  body{background:var(--bg); color:var(--body); font-family:var(--sans); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+  body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background-image:linear-gradient(rgba(10,37,64,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(10,37,64,.05) 1px, transparent 1px); background-size:56px 56px; -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%)}
   .wrap{max-width:1240px; margin:0 auto; padding:0 28px 90px}
   a{color:var(--ink); text-decoration-color:#C9C7BF; text-underline-offset:3px}
   a:hover{text-decoration-color:var(--ink)}
@@ -81,7 +82,8 @@
   .hero .topnav a.btn:hover{color:#000}
 
   /* translucent nav bar over the hero art */
-  .hero .topbar{background:rgba(255,255,255,.55); backdrop-filter:blur(12px) saturate(1.25); -webkit-backdrop-filter:blur(12px) saturate(1.25); border:1px solid rgba(255,255,255,.55); border-radius:16px; padding:10px 12px 10px 22px; gap:28px; box-shadow:0 8px 28px rgba(10,37,64,.12)}
+  .hero .topbar{position:sticky; top:12px; z-index:60; background:rgba(255,255,255,.72); backdrop-filter:blur(12px) saturate(1.25); -webkit-backdrop-filter:blur(12px) saturate(1.25); border:1px solid rgba(255,255,255,.65); border-radius:16px; padding:10px 12px 10px 22px; gap:28px; box-shadow:0 8px 28px rgba(10,37,64,.12)}
+  .hero .topbar .topnav a.btn{background:var(--ink); color:#fff}
   .hero .topnav a.btn{margin-left:4px}
   .hero-in{position:relative; z-index:1; padding-bottom:96px; flex:1; display:flex; flex-direction:column}
   .hero-in header{margin-top:5vh}
@@ -282,7 +284,7 @@
       <a href="#film">The Film</a>
       <a href="#experiments">Experiments</a>
       <a href="open-source.html">Open Source</a>
-      <a class="btn" href="#experiments">Read the latest</a>
+      <a class="btn" href="#guide">All chapters</a>
     </nav>
   </div>
 
