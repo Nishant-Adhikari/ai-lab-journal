@@ -32,6 +32,27 @@
   .btn{display:inline-block; background:#111; color:#fff; border-radius:999px; padding:10px 20px; font-size:14.5px; font-weight:500; text-decoration:none; box-shadow:0 1px 2px rgba(0,0,0,.15)}
   .btn:hover{background:#000; color:#fff}
 
+  /* hero — full-bleed pixel landscape, hard cut to cream below */
+  .hero{position:relative; overflow:hidden; background:#3B8EE8}
+  .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 100%; image-rendering:pixelated}
+  .hero::before{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,52,118,.58) 0%, rgba(14,52,118,.42) 38%, rgba(14,52,118,0) 68%); pointer-events:none}
+  .hero .wordmark, .hero .eyebrow{text-shadow:0 1px 10px rgba(14,52,118,.40)}
+  .hero .topnav a.btn{color:#111}
+  .hero .topnav a.btn:hover{color:#000}
+  .hero-in{position:relative; z-index:1; padding-bottom:96px}
+  .hero header{padding-top:52px}
+  .hero .wordmark{color:#fff}
+  .hero .wordmark span{color:rgba(255,255,255,.68)}
+  .hero .topnav a{color:rgba(255,255,255,.92)}
+  .hero .topnav a:hover{color:#fff}
+  .hero .btn{background:#fff; color:#111; box-shadow:0 1px 2px rgba(0,0,0,.18)}
+  .hero .btn:hover{background:#fff; color:#000}
+  .hero .eyebrow{color:rgba(255,255,255,.82)}
+  .hero h1{color:#fff; text-shadow:0 1px 16px rgba(23,68,138,.30)}
+  .hero h1 .grey{color:rgba(255,255,255,.74)}
+  .hero .sub{color:rgba(255,255,255,.94); text-shadow:0 1px 12px rgba(23,68,138,.30)}
+  .hero .cta-link{color:#fff; text-decoration-color:rgba(255,255,255,.55)}
+
   /* hero */
   header{padding:84px 0 30px; max-width:900px}
   .eyebrow{font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:22px}
@@ -132,13 +153,19 @@
     .topbar{align-items:flex-start}
     .wordmark{font-size:22px; line-height:1.25}
     .topnav .btn{white-space:nowrap; padding:8px 15px; font-size:13.5px; flex:none}
+    .hero{display:flex; flex-direction:column; background:linear-gradient(180deg,#2B74D8,#4A9BEF)}
+    .hero-in{order:1; padding-bottom:34px}
+    .hero img.bg{order:2; position:relative; inset:auto; width:100%; height:250px; object-position:50% 100%}
+    .hero::before{display:none}
     section{margin-top:84px}
   }
   @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="hero">
+  <img class="bg" src="media/hero-pixel.webp" alt="" aria-hidden="true">
+  <div class="wrap hero-in">
 
   <div class="topbar">
     <div class="wordmark">AI Lab <span>· Experiments Journal</span></div>
@@ -153,17 +180,21 @@
   <header>
     <div class="eyebrow">Nishant Adhikari · Home AI Lab</div>
     <h1>A home lab where agents<br>do the work. <span class="grey">Every<br>experiment, on the record.</span></h1>
-    <p class="sub">AI agents doing real work on local models — no cloud, no rented GPUs, nobody else's computer. This page is the public record: the infrastructure, the design decisions, and each experiment, logged as it concludes.</p>
+    <p class="sub">AI agents doing real work on a local model — no cloud, no rented GPUs. This page is the record: the infra, the decisions, every experiment.</p>
     <div class="cta-row">
       <a class="btn" href="#film">Watch the film — 2:08</a>
       <a class="cta-link" href="#experiments">Read the experiments</a>
     </div>
-    <div class="badges">
-      <span class="pill green"><span class="dot"></span>Models: 100% local</span>
-      <span class="pill"><span class="dot"></span>Cloud fallback: none, by design</span>
-      <span class="pill amber"><span class="dot"></span>Status: design final · setup next</span>
-    </div>
   </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="badges" style="margin-top:36px">
+    <span class="pill green"><span class="dot"></span>Models: 100% local</span>
+    <span class="pill"><span class="dot"></span>Cloud fallback: none, by design</span>
+    <span class="pill amber"><span class="dot"></span>Status: design final · setup next</span>
+  </div>
 
   <div class="board" aria-label="How work flows through the lab">
     <div class="board-head">
@@ -217,7 +248,7 @@
     <div class="sec-head">
       <div class="eyebrow">1.0 — The Lab</div>
       <h2>One machine, one door, one model. <span class="grey">Everything else follows.</span></h2>
-      <p>The infrastructure is deliberately small. Four choices were made once, on the record, and the rest of the design is just their consequences.</p>
+      <p>Four choices, made once. Everything else is a consequence.</p>
     </div>
     <div class="grid">
       <div class="card">
@@ -227,7 +258,7 @@
           <div class="metric"><div class="num">512 GB</div><div class="lbl">storage</div></div>
         </div>
         <h3>Mac Studio · M5 Max</h3>
-        <p>Runs headless, 24/7, as the lab's only machine — inference box, worker host, and trace store in one.</p>
+        <p>Headless, 24/7 — inference box, worker host, and trace store in one.</p>
       </div>
       <div class="card">
         <div class="tag">Model</div>
@@ -236,17 +267,17 @@
           <div class="metric"><div class="num">32K</div><div class="lbl">context served</div></div>
         </div>
         <h3>Qwen3-Coder-30B via Ollama</h3>
-        <p>A coding model served locally by Ollama, on loopback only. It is the workers' only brain — nothing is ever sent to a cloud model.</p>
+        <p>Served by Ollama on loopback only — the workers' only brain. Nothing is ever sent to a cloud model.</p>
       </div>
       <div class="card">
         <div class="tag">Agent harness</div>
         <h3>Goose</h3>
-        <p>Open-source agent sessions execute the work: read the brief, edit code, run tests, write the handover. Chosen after a formal architecture review — see Experiment 002.</p>
+        <p>Open-source agent sessions: read the brief, edit code, run tests, write the handover. Chosen by formal review — Experiment 002.</p>
       </div>
       <div class="card">
         <div class="tag">The one bridge</div>
         <h3>Tailscale SSH</h3>
-        <p>The lab has exactly one door, and it is not on the public internet. No open ports, no key files, no second way in.</p>
+        <p>Exactly one door, and it isn't on the public internet. No open ports, no key files, no second way in.</p>
       </div>
       <div class="card">
         <div class="tag">Memory of work</div>
@@ -256,7 +287,7 @@
       <div class="card">
         <div class="tag">Resilience</div>
         <h3>Survives a power cut alone</h3>
-        <p>After an outage the machine boots, logs itself in, and restores the whole lab with nobody at the console. The final setup step is literally pulling the plug to prove it.</p>
+        <p>After an outage it boots, logs in, and restores the whole lab — nobody at the console. Final setup step: pull the plug and prove it.</p>
       </div>
     </div>
   </section>
@@ -265,7 +296,7 @@
     <div class="sec-head">
       <div class="eyebrow">2.0 — The Film</div>
       <h2>The whole lab, in two minutes. <span class="grey">Design, bridge, pipeline, resurrection.</span></h2>
-      <p>The full architecture walked end to end: one entry point, one machine, one bridge, a local mind, agent hands, a five-stage pipeline, and a memory that is never rewritten.</p>
+      <p>One entry point, one machine, one bridge, a local mind, agent hands — and a lab that resurrects itself after a power cut.</p>
     </div>
     <div class="film-panel">
       <video controls preload="metadata" src="media/ai-lab-explainer.mp4"></video>
@@ -289,8 +320,8 @@
         <span class="pill green"><span class="dot"></span>Complete</span>
       </div>
       <h3>Choosing the agent harness: Goose vs OpenCode vs Claude Code on a local model</h3>
-      <p class="body">An independent architect reviewed three ways to run the lab's workers. The deciding factors were not features but failure modes: does the tool presume a 200K context window the local model doesn't have? Can a vendor update revoke the setup on an unattended machine? Can every network claim be audited in source?</p>
-      <div class="verdict"><b>Verdict —</b> Goose is the harness: native Ollama support, a CLI built to be driven by another agent, fully open source. OpenCode is the designated fallback, behind a written three-condition trigger. Routing a vendor CLI to a local model was rejected: officially unsupported, and its context arithmetic doesn't close at 32K.</div>
+      <p class="body">An independent architect compared three worker harnesses on failure modes, not features: Does it presume a 200K window the local model doesn't have? Can a vendor update revoke it overnight? Can every network claim be audited in source?</p>
+      <div class="verdict"><b>Verdict —</b> Goose: native Ollama support, a CLI built to be driven by another agent, fully open source. OpenCode waits as fallback, behind a three-condition trigger. A vendor CLI on a local model was rejected — unsupported, and its context maths doesn't close at 32K.</div>
     </article>
 
     <article class="exp">
@@ -299,8 +330,8 @@
         <span class="pill green"><span class="dot"></span>Complete</span>
       </div>
       <h3>Designing the lab — and letting an architect attack it</h3>
-      <p class="body">The architecture went through two formal adversarial reviews: 23 findings in round one, six must-fixes in round two — including a genuine contradiction (disk encryption vs unattended reboot) that the owner resolved in favour of self-recovery, and a “tunnel” in the diagram that the chosen technology cannot actually deliver. The final design: 20 components, 23 connections, zero cloud dependencies.</p>
-      <div class="verdict"><b>Verdict —</b> Build, with the must-fixes — all six applied. The design, both reviews, and the full setup runbook are version-controlled; setup is the next experiment.</div>
+      <p class="body">Two formal adversarial reviews: 23 findings, then six must-fixes — including a real contradiction (disk encryption vs unattended reboot, resolved for self-recovery) and a “tunnel” the chosen tech can't actually build. Final design: 20 components, 23 connections, zero cloud.</p>
+      <div class="verdict"><b>Verdict —</b> Build, with the must-fixes — all six applied. Design, reviews, and runbook are version-controlled; setup is next.</div>
     </article>
 
     <article class="exp">
@@ -309,7 +340,7 @@
         <span class="pill"><span class="dot"></span>Queued</span>
       </div>
       <h3>Day-one setup + the ten-case spike</h3>
-      <p class="body">Bring the Studio up by the runbook, then put the harness through ten cases — including three adversarial ones: a self-contradictory brief, a mid-run kill −9, and a quoting-torture file that must survive byte-identical. Ends with the power-cut test.</p>
+      <p class="body">Bring the Studio up by the runbook, then ten cases — three adversarial: a self-contradictory brief, a mid-run kill −9, a quoting-torture file that must survive byte-identical. Ends with the power-cut test.</p>
     </article>
 
     <article class="exp">
@@ -318,7 +349,7 @@
         <span class="pill"><span class="dot"></span>Queued</span>
       </div>
       <h3>Local vs cloud, measured: Qwen3-Coder-30B vs Amazon Nova</h3>
-      <p class="body">The same briefs, both engines, scored on tests passed, turns used, tool-call failures, wall-clock, and cost. A measurement, not a migration — the lab stays local; this is about knowing exactly what that choice buys and what it costs.</p>
+      <p class="body">Same briefs, both engines, scored on tests passed, turns, tool-call failures, wall-clock, cost. A measurement, not a migration — knowing what local-only buys, and what it costs.</p>
     </article>
   </section>
 
