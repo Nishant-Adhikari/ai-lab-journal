@@ -377,10 +377,19 @@
     <div class="sec-head">
       <div class="eyebrow">3.0 — Experiments</div>
       <h2>Logged as they conclude. <span class="grey">Failures stay on the record.</span></h2>
-      <p>The live experiment sits on top; below it, newest to oldest — what was tried, what the evidence said, and the verdict it earned.</p>
+      <p>The agent queue sits on top — next job first, then the one running — and below it the record, newest to oldest: what was tried, what the evidence said, the verdict it earned.</p>
     </div>
 
     <div class="timeline">
+
+    <article class="exp">
+      <div class="meta">
+        <span class="eyebrow" style="margin:0">Experiment 004 — Agent Queue · Next up</span>
+        <span class="pill"><span class="dot"></span>Queued</span>
+      </div>
+      <h3>Local vs cloud, measured: Qwen3-Coder-30B vs Amazon Nova</h3>
+      <p class="body">Same briefs, both engines, scored on tests passed, turns, tool-call failures, wall-clock, cost. A measurement, not a migration — knowing what local-only buys, and what it costs.</p>
+    </article>
 
     <article class="exp live">
       <div class="meta">
@@ -409,15 +418,6 @@
       <h3>Designing the lab — and letting an architect attack it</h3>
       <p class="body">Two formal adversarial reviews: 23 findings, then six must-fixes — including a real contradiction (disk encryption vs unattended reboot, resolved for self-recovery) and a “tunnel” the chosen tech can't actually build. Final design: 20 components, 23 connections, zero cloud.</p>
       <div class="verdict"><b>Verdict —</b> Build, with the must-fixes — all six applied. Design, reviews, and runbook are version-controlled; setup is next.</div>
-    </article>
-
-    <article class="exp">
-      <div class="meta">
-        <span class="eyebrow" style="margin:0">Experiment 004 — Measurement</span>
-        <span class="pill"><span class="dot"></span>Queued</span>
-      </div>
-      <h3>Local vs cloud, measured: Qwen3-Coder-30B vs Amazon Nova</h3>
-      <p class="body">Same briefs, both engines, scored on tests passed, turns, tool-call failures, wall-clock, cost. A measurement, not a migration — knowing what local-only buys, and what it costs.</p>
     </article>
     </div>
   </section>
