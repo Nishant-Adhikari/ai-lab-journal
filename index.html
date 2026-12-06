@@ -7,159 +7,337 @@
 <meta name="description" content="A home AI lab for local agents: the infrastructure, the design decisions, and a running journal of experiments.">
 <style>
   :root{
-    --bg:#0A0E27; --panel:#111736; --panel2:#0D1230; --line:#232B57;
-    --text:#E8EAF6; --muted:#9AA3C7; --accent:#4CC9F0; --accent2:#F72585; --ok:#2EE6A8;
+    --bg:#F6F5F0; --panel:#FFFFFF; --line:#E5E3DE; --dash:#D8D8D8;
+    --ink:#1A1A1A; --body:#55585E; --muted:#8A8A8A;
+    --blue:#2F7DE1; --green-bg:#E6F4EA; --green:#1E7A34;
+    --amber-bg:#FFF3D6; --amber:#8A5A00; --grey-bg:#F0F0F0;
+    --shadow:0 1px 2px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.05);
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box; margin:0; padding:0}
-  body{background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6;}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 20px 80px}
-  header{padding:72px 0 40px; text-align:left}
-  .kicker{color:var(--accent); letter-spacing:.22em; font-size:12px; font-weight:700; text-transform:uppercase}
-  h1{font-size:52px; line-height:1.08; margin:14px 0 16px; font-weight:800}
-  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent}
-  .sub{color:var(--muted); font-size:19px; max-width:720px}
-  .badges{margin-top:26px; display:flex; flex-wrap:wrap; gap:10px}
-  .badge{border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:6px 14px; font-size:13px; color:var(--text)}
-  .badge b{color:var(--accent)}
-  section{margin-top:56px}
-  h2{font-size:26px; margin-bottom:6px}
-  .secsub{color:var(--muted); margin-bottom:22px; max-width:760px}
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
-  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px}
-  .card h3{font-size:16px; margin-bottom:6px}
-  .card p{color:var(--muted); font-size:14.5px}
-  .card .tag{display:inline-block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; font-weight:700}
-  .pipe{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 4px}
-  .stage{background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px 16px; font-weight:600; font-size:15px}
-  .arrow{color:var(--accent); font-weight:800}
-  .exp{border-left:3px solid var(--accent); background:var(--panel); border-radius:0 14px 14px 0; padding:22px 24px; margin-bottom:16px}
-  .exp .meta{color:var(--muted); font-size:13px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px}
-  .exp h3{font-size:20px; margin-bottom:8px}
-  .exp p{color:var(--muted); font-size:15px}
-  .exp p + p{margin-top:8px}
-  .exp .verdict{color:var(--text); background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-top:12px; font-size:14.5px}
-  .verdict b{color:var(--ok)}
-  video{width:100%; border-radius:14px; border:1px solid var(--line); background:#000}
-  .rules li{margin:0 0 10px 20px; color:var(--muted)}
-  .rules b{color:var(--text)}
-  footer{margin-top:72px; border-top:1px solid var(--line); padding-top:24px; color:var(--muted); font-size:14px}
-  a{color:var(--accent)}
-  @media (max-width:640px){ h1{font-size:38px} header{padding-top:48px} }
+  body{background:var(--bg); color:var(--body); font-family:var(--sans); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 28px 90px}
+  a{color:var(--ink); text-decoration-color:#C9C7BF; text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--ink)}
+  :focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+
+  /* top bar */
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:26px 0 0}
+  .wordmark{font-family:var(--serif); font-size:27px; color:var(--ink); letter-spacing:.01em}
+  .wordmark span{color:var(--muted)}
+  .topnav{display:flex; align-items:center; gap:22px; font-size:14.5px}
+  .topnav a{color:var(--body); text-decoration:none}
+  .topnav a:hover{color:var(--ink)}
+  .btn{display:inline-block; background:#111; color:#fff; border-radius:999px; padding:10px 20px; font-size:14.5px; font-weight:500; text-decoration:none; box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  .btn:hover{background:#000; color:#fff}
+
+  /* hero */
+  header{padding:84px 0 30px; max-width:900px}
+  .eyebrow{font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:22px}
+  h1{font-size:60px; line-height:1.05; letter-spacing:-.02em; font-weight:500; color:var(--ink)}
+  h1 .grey{color:#9A9A9A}
+  .sub{margin-top:24px; font-size:19px; max-width:700px}
+  .cta-row{margin-top:32px; display:flex; align-items:center; gap:22px; flex-wrap:wrap}
+  .cta-row .btn{font-size:15.5px; padding:12px 24px}
+  .cta-link{font-size:15.5px; font-weight:500}
+  .badges{margin-top:38px; display:flex; flex-wrap:wrap; gap:10px}
+  .pill{display:inline-flex; align-items:center; gap:7px; border-radius:999px; padding:6px 14px; font-size:13px; font-weight:500; border:1px solid var(--line); background:var(--panel); color:var(--body)}
+  .pill .dot{width:8px; height:8px; border-radius:50%; background:var(--muted)}
+  .pill.green{background:var(--green-bg); border-color:transparent; color:var(--green)}
+  .pill.green .dot{background:#2E9E4F}
+  .pill.amber{background:var(--amber-bg); border-color:transparent; color:var(--amber)}
+  .pill.amber .dot{background:#D9930D}
+  .pill.blue{background:#EAF1FC; border-color:transparent; color:var(--blue)}
+  .pill.blue .dot{background:var(--blue)}
+
+  /* the board — how work flows */
+  .board{background:var(--panel); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:30px 32px 34px; margin-top:54px}
+  .board-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:6px}
+  .board-head h2{font-size:21px; font-weight:500; color:var(--ink); letter-spacing:-.01em}
+  .board-head p{font-size:14.5px; color:var(--muted)}
+  .cols{display:grid; grid-template-columns:1fr 1fr 1fr; margin-top:18px}
+  .col{padding:0 22px}
+  .col:first-child{padding-left:0}
+  .col:last-child{padding-right:0}
+  .col + .col{border-left:1px dashed var(--dash)}
+  .col-head{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; font-weight:600; margin-bottom:16px}
+  .col-head .n{letter-spacing:0; font-weight:500}
+  .task{background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,.04); padding:14px 16px 15px; position:relative}
+  .task + .task{margin-top:22px}
+  .task + .task::before{content:""; position:absolute; left:26px; top:-22px; height:22px; border-left:2px dashed #B9D2F5}
+  .task .who{display:inline-block; font-size:10.5px; font-weight:600; letter-spacing:.04em; border-radius:999px; padding:3px 9px; margin-bottom:8px; background:var(--grey-bg); color:#6B6B6B; border:1px solid var(--line)}
+  .task .who.agent{background:#EAF1FC; color:var(--blue); border-color:transparent}
+  .task .who.approval{background:var(--amber-bg); color:var(--amber); border-color:transparent}
+  .task h3{font-size:15px; font-weight:500; color:var(--ink); line-height:1.35}
+  .task p{font-size:13.5px; color:var(--muted); line-height:1.5; margin-top:4px}
+
+  /* sections */
+  section{margin-top:120px}
+  .sec-head{max-width:760px; margin-bottom:38px}
+  .sec-head h2{font-size:42px; line-height:1.12; letter-spacing:-.02em; font-weight:500; color:var(--ink); margin-top:14px}
+  .sec-head h2 .grey{color:#9A9A9A}
+  .sec-head p{margin-top:14px; font-size:17.5px}
+
+  /* lab grid + metric tiles */
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:26px 26px 24px}
+  .card .tag{font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:12px}
+  .card h3{font-size:18px; font-weight:500; color:var(--ink); letter-spacing:-.01em; margin-bottom:8px}
+  .card p{font-size:15px; line-height:1.6}
+  .metrics{display:flex; gap:0; margin:4px 0 14px}
+  .metric{padding-right:22px}
+  .metric + .metric{border-left:1px solid var(--line); padding-left:22px}
+  .metric .num{font-size:34px; font-weight:500; color:var(--ink); letter-spacing:-.01em; font-variant-numeric:tabular-nums; line-height:1.1}
+  .metric .lbl{font-size:12.5px; color:var(--muted); margin-top:2px}
+
+  /* film */
+  .film-panel{background:var(--panel); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:22px}
+  video{width:100%; display:block; border-radius:12px; background:#000}
+  .film-cap{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:18px 6px 4px}
+  .film-cap p{font-size:15px}
+  .film-cap a{font-weight:500; white-space:nowrap}
+
+  /* experiments */
+  .exp{padding:44px 0; border-top:1px solid var(--line)}
+  .exp:first-of-type{border-top:none; padding-top:6px}
+  .exp .meta{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+  .exp h3{font-size:30px; line-height:1.2; letter-spacing:-.015em; font-weight:500; color:var(--ink); max-width:820px}
+  .exp .body{margin-top:14px; max-width:760px; font-size:16.5px}
+  .verdict{margin-top:20px; max-width:820px; background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:18px 22px; font-size:15.5px; color:var(--body)}
+  .verdict b{color:var(--ink)}
+
+  /* house rules */
+  .rule-rows{display:flex; flex-direction:column; gap:10px; max-width:900px}
+  .rule{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:17px 22px; font-size:16px}
+  .rule b{color:var(--ink); font-weight:500}
+
+  footer{margin-top:120px; border-top:1px solid var(--line); padding-top:28px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+  footer .wordmark{font-size:21px}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr}
+    .col{padding:0}
+    .col + .col{border-left:none; border-top:1px dashed var(--dash); margin-top:26px; padding-top:24px}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    h1{font-size:40px}
+    header{padding-top:52px}
+    .sec-head h2{font-size:32px}
+    .exp h3{font-size:24px}
+    .grid{grid-template-columns:1fr}
+    .topnav a:not(.btn){display:none}
+    .topbar{align-items:flex-start}
+    .wordmark{font-size:22px; line-height:1.25}
+    .topnav .btn{white-space:nowrap; padding:8px 15px; font-size:13.5px; flex:none}
+    section{margin-top:84px}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <div class="topbar">
+    <div class="wordmark">AI Lab <span>· Experiments Journal</span></div>
+    <nav class="topnav">
+      <a href="#lab">The Lab</a>
+      <a href="#film">The Film</a>
+      <a href="#experiments">Experiments</a>
+      <a class="btn" href="#experiments">Read the latest</a>
+    </nav>
+  </div>
+
   <header>
-    <div class="kicker">Nishant Adhikari · Home AI Lab</div>
-    <h1>The AI Lab<br><span class="grad">Experiments Journal</span></h1>
-    <p class="sub">A home lab where AI agents do real work on local models — no cloud, no rented GPUs, nobody else's computer. This page is the public record: the infrastructure, the design decisions, and every experiment, logged as it runs.</p>
+    <div class="eyebrow">Nishant Adhikari · Home AI Lab</div>
+    <h1>A home lab where agents<br>do the work. <span class="grey">Every<br>experiment, on the record.</span></h1>
+    <p class="sub">AI agents doing real work on local models — no cloud, no rented GPUs, nobody else's computer. This page is the public record: the infrastructure, the design decisions, and each experiment, logged as it concludes.</p>
+    <div class="cta-row">
+      <a class="btn" href="#film">Watch the film — 2:08</a>
+      <a class="cta-link" href="#experiments">Read the experiments</a>
+    </div>
     <div class="badges">
-      <span class="badge">Status: <b>Design final · Setup next</b></span>
-      <span class="badge">Models: <b>100% local</b></span>
-      <span class="badge">Cloud fallback: <b>None, by design</b></span>
+      <span class="pill green"><span class="dot"></span>Models: 100% local</span>
+      <span class="pill"><span class="dot"></span>Cloud fallback: none, by design</span>
+      <span class="pill amber"><span class="dot"></span>Status: design final · setup next</span>
     </div>
   </header>
 
-  <section>
-    <h2>The Lab</h2>
-    <p class="secsub">One always-on machine, one way in, one model, one pipeline. Everything else is a consequence of those four choices.</p>
+  <div class="board" aria-label="How work flows through the lab">
+    <div class="board-head">
+      <h2>How work flows</h2>
+      <p>One pipeline for every job — intake to report, one trace ID throughout.</p>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <div class="col-head"><span>Brief</span><span class="n">2 tasks</span></div>
+        <div class="task">
+          <span class="who">User task</span>
+          <h3>The owner sets the job</h3>
+          <p>A goal, a bug, a question — stated once, in plain words.</p>
+        </div>
+        <div class="task">
+          <span class="who agent">Agent task</span>
+          <h3>Muse dispatches the brief</h3>
+          <p>The one entry point turns the job into a written brief and assigns it.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-head"><span>Work</span><span class="n">2 tasks</span></div>
+        <div class="task">
+          <span class="who agent">Agent task</span>
+          <h3>Goose runs it, on the local model</h3>
+          <p>Reads the brief, edits code, runs the tests — inside the lab, on Qwen3-Coder-30B.</p>
+        </div>
+        <div class="task">
+          <span class="who agent">Agent task</span>
+          <h3>Verify before anyone claims done</h3>
+          <p>Suites re-run, results checked against the live system, failures sent back.</p>
+        </div>
+      </div>
+      <div class="col">
+        <div class="col-head"><span>Ship</span><span class="n">2 tasks</span></div>
+        <div class="task">
+          <span class="who approval">Agent requires approval</span>
+          <h3>Anything leaving the house</h3>
+          <p>A publish, a deploy, a message sent — the owner approves it first, or it doesn't go.</p>
+        </div>
+        <div class="task">
+          <span class="who agent">Agent task</span>
+          <h3>The report lands here</h3>
+          <p>Each finished experiment is written up in this journal — failures included.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="lab">
+    <div class="sec-head">
+      <div class="eyebrow">1.0 — The Lab</div>
+      <h2>One machine, one door, one model. <span class="grey">Everything else follows.</span></h2>
+      <p>The infrastructure is deliberately small. Four choices were made once, on the record, and the rest of the design is just their consequences.</p>
+    </div>
     <div class="grid">
       <div class="card">
-        <span class="tag">Compute</span>
+        <div class="tag">Compute</div>
+        <div class="metrics">
+          <div class="metric"><div class="num">36 GB</div><div class="lbl">unified memory</div></div>
+          <div class="metric"><div class="num">512 GB</div><div class="lbl">storage</div></div>
+        </div>
         <h3>Mac Studio · M5 Max</h3>
-        <p>36 GB unified memory, 512 GB storage. Runs headless, 24/7, as the lab's only machine — inference box, worker host, and trace store in one.</p>
+        <p>Runs headless, 24/7, as the lab's only machine — inference box, worker host, and trace store in one.</p>
       </div>
       <div class="card">
-        <span class="tag">Model</span>
+        <div class="tag">Model</div>
+        <div class="metrics">
+          <div class="metric"><div class="num">30B</div><div class="lbl">parameters</div></div>
+          <div class="metric"><div class="num">32K</div><div class="lbl">context served</div></div>
+        </div>
         <h3>Qwen3-Coder-30B via Ollama</h3>
-        <p>A 30B coding model served locally by Ollama on loopback only. It is the workers' only brain — nothing is ever sent to a cloud model.</p>
+        <p>A coding model served locally by Ollama, on loopback only. It is the workers' only brain — nothing is ever sent to a cloud model.</p>
       </div>
       <div class="card">
-        <span class="tag">Agent harness</span>
+        <div class="tag">Agent harness</div>
         <h3>Goose</h3>
-        <p>Open-source agent sessions execute the work: read the brief, edit code, run tests, write the handover. Chosen after a formal architecture review (see Experiment 002).</p>
+        <p>Open-source agent sessions execute the work: read the brief, edit code, run tests, write the handover. Chosen after a formal architecture review — see Experiment 002.</p>
       </div>
       <div class="card">
-        <span class="tag">The one bridge</span>
+        <div class="tag">The one bridge</div>
         <h3>Tailscale SSH</h3>
-        <p>The lab has exactly one door, and it is not on the public internet: a Tailscale SSH connection. No open ports, no key files, no second way in.</p>
+        <p>The lab has exactly one door, and it is not on the public internet. No open ports, no key files, no second way in.</p>
       </div>
       <div class="card">
-        <span class="tag">Memory of work</span>
+        <div class="tag">Memory of work</div>
         <h3>Append-only trace store</h3>
-        <p>Every job gets one trace ID and appends its story — intake, dispatch, run, verification, report — to a JSONL log that is never rewritten.</p>
+        <p>Every job gets one trace ID and appends its story — intake, dispatch, run, verification, report — to a log that is never rewritten.</p>
       </div>
       <div class="card">
-        <span class="tag">Resilience</span>
+        <div class="tag">Resilience</div>
         <h3>Survives a power cut alone</h3>
         <p>After an outage the machine boots, logs itself in, and restores the whole lab with nobody at the console. The final setup step is literally pulling the plug to prove it.</p>
       </div>
     </div>
   </section>
 
-  <section>
-    <h2>How work flows</h2>
-    <p class="secsub">Every job — a code fix, a research task, a build — rides the same five-stage pipeline, so any piece of work can be traced end to end.</p>
-    <div class="pipe">
-      <span class="stage">Intake</span><span class="arrow">→</span>
-      <span class="stage">Dispatch</span><span class="arrow">→</span>
-      <span class="stage">Agent Run</span><span class="arrow">→</span>
-      <span class="stage">Verify</span><span class="arrow">→</span>
-      <span class="stage">Report</span>
+  <section id="film">
+    <div class="sec-head">
+      <div class="eyebrow">2.0 — The Film</div>
+      <h2>The whole lab, in two minutes. <span class="grey">Design, bridge, pipeline, resurrection.</span></h2>
+      <p>The full architecture walked end to end: one entry point, one machine, one bridge, a local mind, agent hands, a five-stage pipeline, and a memory that is never rewritten.</p>
+    </div>
+    <div class="film-panel">
+      <video controls preload="metadata" src="media/ai-lab-explainer.mp4"></video>
+      <div class="film-cap">
+        <p>Prefer it in pieces? The bridge gets its own 81 seconds.</p>
+        <a href="media/tailscale-ssh-explainer.mp4">Deep dive: why Tailscale + SSH</a>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>The whole lab, in two minutes</h2>
-    <p class="secsub">The full architecture, walked end to end: one entry point, one machine, one bridge, a local mind, agent hands, a five-stage pipeline, a memory that is never rewritten — and a lab that resurrects itself after a power cut.</p>
-    <video controls preload="metadata" src="media/ai-lab-explainer.mp4"></video>
-    <p class="secsub" style="margin-top:14px">Deep dive: <a href="media/tailscale-ssh-explainer.mp4">why Tailscale + SSH</a> — the 81-second explainer on the bridge alone.</p>
-  </section>
+  <section id="experiments">
+    <div class="sec-head">
+      <div class="eyebrow">3.0 — Experiments</div>
+      <h2>Logged as they conclude. <span class="grey">Failures stay on the record.</span></h2>
+      <p>Newest first. Each entry is written when its experiment ends — what was tried, what the evidence said, and the verdict it earned.</p>
+    </div>
 
-  <section>
-    <h2>Experiments</h2>
-    <p class="secsub">Newest first. Each entry is written when the experiment concludes — results, including the failures, stay on the record.</p>
-
-    <div class="exp">
-      <div class="meta">Experiment 002 · Dec 6, 2026 · Decision</div>
+    <article class="exp">
+      <div class="meta">
+        <span class="eyebrow" style="margin:0">Experiment 002 — Decision · Dec 6, 2026</span>
+        <span class="pill green"><span class="dot"></span>Complete</span>
+      </div>
       <h3>Choosing the agent harness: Goose vs OpenCode vs Claude Code on a local model</h3>
-      <p>An independent architect reviewed three ways to run the lab's workers. The deciding factors were not features but failure modes: does the tool presume a 200K context window the local model doesn't have? Can a vendor update revoke the setup on an unattended machine? Can every network claim be audited in source?</p>
-      <div class="verdict"><b>Verdict:</b> Goose is the harness — native Ollama support, a CLI built to be driven by another agent, fully open source. OpenCode is the designated fallback, behind a written three-condition trigger. Routing a vendor CLI to a local model was rejected: officially unsupported, and its context arithmetic doesn't close at 32K.</div>
-    </div>
+      <p class="body">An independent architect reviewed three ways to run the lab's workers. The deciding factors were not features but failure modes: does the tool presume a 200K context window the local model doesn't have? Can a vendor update revoke the setup on an unattended machine? Can every network claim be audited in source?</p>
+      <div class="verdict"><b>Verdict —</b> Goose is the harness: native Ollama support, a CLI built to be driven by another agent, fully open source. OpenCode is the designated fallback, behind a written three-condition trigger. Routing a vendor CLI to a local model was rejected: officially unsupported, and its context arithmetic doesn't close at 32K.</div>
+    </article>
 
-    <div class="exp">
-      <div class="meta">Experiment 001 · Dec 5–6, 2026 · Design</div>
+    <article class="exp">
+      <div class="meta">
+        <span class="eyebrow" style="margin:0">Experiment 001 — Design · Dec 5–6, 2026</span>
+        <span class="pill green"><span class="dot"></span>Complete</span>
+      </div>
       <h3>Designing the lab — and letting an architect attack it</h3>
-      <p>The architecture went through two formal adversarial reviews: 23 findings in round one, six must-fixes in round two — including a genuine contradiction (disk encryption vs unattended reboot) that the owner resolved in favour of self-recovery, and a "tunnel" in the diagram that the chosen technology cannot actually deliver. The final design: 20 components, 23 connections, zero cloud dependencies.</p>
-      <div class="verdict"><b>Verdict:</b> Build, with the must-fixes — all six applied. The design, both reviews, and the full setup runbook are version-controlled; setup is the next experiment.</div>
-    </div>
+      <p class="body">The architecture went through two formal adversarial reviews: 23 findings in round one, six must-fixes in round two — including a genuine contradiction (disk encryption vs unattended reboot) that the owner resolved in favour of self-recovery, and a “tunnel” in the diagram that the chosen technology cannot actually deliver. The final design: 20 components, 23 connections, zero cloud dependencies.</p>
+      <div class="verdict"><b>Verdict —</b> Build, with the must-fixes — all six applied. The design, both reviews, and the full setup runbook are version-controlled; setup is the next experiment.</div>
+    </article>
 
-    <div class="exp">
-      <div class="meta">Up next · Planned</div>
+    <article class="exp">
+      <div class="meta">
+        <span class="eyebrow" style="margin:0">Up next — Setup</span>
+        <span class="pill"><span class="dot"></span>Queued</span>
+      </div>
       <h3>Day-one setup + the ten-case spike</h3>
-      <p>Bring the Studio up by the runbook, then put the harness through ten cases — including three adversarial ones: a self-contradictory brief, a mid-run kill -9, and a quoting-torture file that must survive byte-identical. Ends with the power-cut test.</p>
-    </div>
+      <p class="body">Bring the Studio up by the runbook, then put the harness through ten cases — including three adversarial ones: a self-contradictory brief, a mid-run kill −9, and a quoting-torture file that must survive byte-identical. Ends with the power-cut test.</p>
+    </article>
 
-    <div class="exp">
-      <div class="meta">Up next · Planned</div>
+    <article class="exp">
+      <div class="meta">
+        <span class="eyebrow" style="margin:0">Up next — Measurement</span>
+        <span class="pill"><span class="dot"></span>Queued</span>
+      </div>
       <h3>Local vs cloud, measured: Qwen3-Coder-30B vs Amazon Nova</h3>
-      <p>The same briefs, both engines, scored on tests passed, turns used, tool-call failures, wall-clock, and cost. A measurement, not a migration — the lab stays local; this is about knowing exactly what that choice buys and what it costs.</p>
-    </div>
+      <p class="body">The same briefs, both engines, scored on tests passed, turns used, tool-call failures, wall-clock, and cost. A measurement, not a migration — the lab stays local; this is about knowing exactly what that choice buys and what it costs.</p>
+    </article>
   </section>
 
-  <section>
-    <h2>House rules</h2>
-    <ul class="rules">
-      <li><b>Local means local.</b> Agent work runs on the lab's own model. If a tool can't prove that, it doesn't join the lab.</li>
-      <li><b>One door.</b> A single bridge in, everything else loopback. Simplicity is the security model.</li>
-      <li><b>Verify, then claim.</b> Nothing is "done" until it has been checked against the live system — a lesson this journal applies to itself.</li>
-      <li><b>This page is the story, not the keys.</b> Infrastructure is described at the level you'd find in a conference talk. Operational details — network addresses, account names, credentials — never appear here.</li>
-    </ul>
+  <section id="rules">
+    <div class="sec-head">
+      <div class="eyebrow">4.0 — House Rules</div>
+      <h2>Four rules the lab runs on.</h2>
+    </div>
+    <div class="rule-rows">
+      <div class="rule"><b>Local means local.</b> Agent work runs on the lab's own model. If a tool can't prove that, it doesn't join the lab.</div>
+      <div class="rule"><b>One door.</b> A single bridge in, everything else loopback. Simplicity is the security model.</div>
+      <div class="rule"><b>Verify, then claim.</b> Nothing is “done” until it has been checked against the live system — a lesson this journal applies to itself.</div>
+      <div class="rule"><b>This page is the story, not the keys.</b> Infrastructure is described at the level you'd find in a conference talk. Operational details — network addresses, account names, credentials — never appear here.</div>
+    </div>
   </section>
 
   <footer>
-    AI Lab Experiments Journal · Built and run by Nishant Adhikari · Entries are added as experiments conclude.
+    <div class="wordmark">AI Lab <span>· Experiments Journal</span></div>
+    <div>Built and run by Nishant Adhikari · Entries are added as experiments conclude.</div>
   </footer>
 
 </div>
