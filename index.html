@@ -38,7 +38,7 @@
   .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 100%; image-rendering:pixelated; transform:scale(1.06); will-change:transform}
   @keyframes drift{from{transform:scale(1)}to{transform:scale(1.055) translateY(-5px)}}
   .grassline{position:absolute; left:-2%; right:-2%; bottom:0; height:30px; z-index:1; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='30' viewBox='0 0 46 30'%3E%3Cpath d='M3 30 L5.5 13 L8 30 Z' fill='%234E943A'/%3E%3Cpath d='M11 30 L13 18 L15.5 30 Z' fill='%235CA244'/%3E%3Cpath d='M19 30 L21.5 9 L24 30 Z' fill='%234E943A'/%3E%3Cpath d='M28 30 L30 16 L32.5 30 Z' fill='%237AC74F'/%3E%3Cpath d='M36 30 L38.5 12 L41 30 Z' fill='%235CA244'/%3E%3C/svg%3E"); background-repeat:repeat-x; background-size:46px 30px; transform-origin:50% 100%; animation:sway 7s ease-in-out infinite alternate}
-  @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+  @keyframes bob{from{transform:translate(-50%,0)}to{transform:translate(-50%,-5px)}}
   #guide{background-image:linear-gradient(rgba(10,37,64,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(10,37,64,.05) 1px, transparent 1px); background-size:56px 56px}
   .guide-head{text-align:center; max-width:660px; margin:0 auto}
   .guide-head h2{font-size:clamp(30px, 3.6vw, 44px)}
@@ -80,11 +80,15 @@
   .hero .cta-link{color:#0A2540; text-decoration-color:rgba(10,37,64,.4)}
 
   /* agent notification toasts — the laptop ↔ lab loop, live */
-  .toasts{position:absolute; left:33vw; right:auto; bottom:15%; width:332px; z-index:2; display:grid; animation:bob 7s ease-in-out infinite alternate}
-  .toast{grid-area:1/1; display:flex; gap:11px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 32px rgba(10,37,64,.16); padding:13px 16px; opacity:0; animation:toastCycle 12s ease-in-out infinite}
-  .toast.t2{animation-delay:4s}
-  .toast.t3{animation-delay:8s}
-  @keyframes toastCycle{0%{opacity:0; transform:translateY(12px)}5%{opacity:1; transform:translateY(0)}29%{opacity:1; transform:translateY(0)}33.5%{opacity:0; transform:translateY(-10px)}100%{opacity:0; transform:translateY(-10px)}}
+  .toasts{position:absolute; width:332px; z-index:2; display:grid; transform:translateX(-50%); animation:bob 7s ease-in-out infinite alternate}
+  .toasts.a{left:21%; bottom:47.5%}
+  .toasts.b{left:56%; bottom:64.5%}
+  .toast{grid-area:1/1; display:flex; gap:11px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 32px rgba(10,37,64,.16); padding:13px 16px; opacity:0; animation:toastCycle 16s ease-in-out infinite}
+  .toast.ta{animation-delay:0s}
+  .toast.tb1{animation-delay:4s}
+  .toast.tb2{animation-delay:8s}
+  .toast.tb3{animation-delay:12s}
+  @keyframes toastCycle{0%{opacity:0; transform:translateY(12px)}4%{opacity:1; transform:translateY(0)}21%{opacity:1; transform:translateY(0)}25%{opacity:0; transform:translateY(-10px)}100%{opacity:0; transform:translateY(-10px)}}
   .tdot{width:9px; height:9px; border-radius:50%; margin-top:5px; flex:none}
   .tdot.blue{background:var(--blue)}
   .tdot.green{background:#2E9E4F}
@@ -232,12 +236,12 @@
     .topnav .btn{white-space:nowrap; padding:8px 15px; font-size:13.5px; flex:none}
     .hero{display:flex; flex-direction:column; background:linear-gradient(180deg,#AED6F5,#E6F2FC)}
     .hero-in{order:1; padding-bottom:30px}
-    .toasts{position:absolute; left:12px; right:auto; bottom:96px; width:min(270px,74vw); margin:0}
+    .toasts.a, .toasts.b{left:12px; right:auto; bottom:96px; width:min(270px,74vw); margin:0; transform:none; animation:none}
     .hero img.bg{order:3; position:relative; inset:auto; width:100%; height:250px; object-position:50% 100%}
     .hero::before{display:none}
     section{margin-top:84px}
   }
-  @media (prefers-reduced-motion: reduce){ *{transition:none !important} .hero img.bg, .grassline, .toasts, .toast, .beetle, .tdot.pulse, .hero-in > *{animation:none !important} .toast.t1{opacity:1} .js .rv{opacity:1 !important; transform:none !important} }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} .hero img.bg, .grassline, .toasts, .toast, .beetle, .tdot.pulse, .hero-in > *{animation:none !important} .toast.ta{opacity:1} .js .rv{opacity:1 !important; transform:none !important} }
 </style>
 </head>
 <body>
@@ -262,21 +266,28 @@
     <h1>An AI lab where agents<br>do the work.</h1>
   </header>
   </div>
-  <div class="toasts" aria-hidden="true">
-    <div class="toast t1">
+  <div class="toasts a" aria-hidden="true">
+    <div class="toast ta">
       <span class="tdot blue"></span>
-      <div class="tbody"><div class="ttop"><b>Muse</b><span class="tpill sent">Sent</span></div>
-      <p>New brief sent from the laptop</p></div>
+      <div class="tbody"><div class="ttop"><b>Nishant</b><span class="tpill sent">Sent</span></div>
+      <p>Spec sent from the laptop</p></div>
     </div>
-    <div class="toast t2">
+  </div>
+  <div class="toasts b" aria-hidden="true">
+    <div class="toast tb1">
+      <span class="tdot blue"></span>
+      <div class="tbody"><div class="ttop"><b>Muse</b><span class="tpill sent">Breaking it down</span></div>
+      <p>One spec, split into 3 agent briefs</p></div>
+    </div>
+    <div class="toast tb2">
       <span class="tdot green pulse"></span>
-      <div class="tbody"><div class="ttop"><b>Agent 1 · Goose</b><span class="tpill run">Running</span></div>
-      <p>Working the brief on Qwen3-Coder-30B</p></div>
+      <div class="tbody"><div class="ttop"><b>Agents 1 · 2 · 3</b><span class="tpill run">Running</span></div>
+      <p>Goose builds · Tests run · Verify checks</p></div>
     </div>
-    <div class="toast t3">
+    <div class="toast tb3">
       <span class="tdot green"></span>
-      <div class="tbody"><div class="ttop"><b>Agent 2 · Verify</b><span class="tpill done">Done</span></div>
-      <p>Tests green. The report is in the journal</p></div>
+      <div class="tbody"><div class="ttop"><b>Muse</b><span class="tpill done">Done</span></div>
+      <p>All 3 briefs in. The report is in the journal</p></div>
     </div>
   </div>
 </div>
