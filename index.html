@@ -40,8 +40,8 @@
   .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:fill; image-rendering:pixelated}
   .term{position:absolute; left:79.6%; top:28.6%; width:4.2%; height:5.4%; background:#0C1724; overflow:hidden}
   .term canvas{width:100%; height:100%; display:block; image-rendering:pixelated}
-  .steam{position:absolute; left:30.6%; top:74.2%; width:4.6%; height:11%; pointer-events:none}
-  .steam span{position:absolute; bottom:0; width:34%; height:58%; border-radius:50%; background:radial-gradient(ellipse at center, rgba(255,255,255,.8), rgba(255,255,255,0) 70%); filter:blur(3px); opacity:0; animation:steamRise 3.8s ease-in-out infinite}
+  .steam{position:absolute; left:29.9%; top:69.2%; width:6%; height:16%; pointer-events:none}
+  .steam span{position:absolute; bottom:0; width:38%; height:62%; border-radius:50%; background:radial-gradient(ellipse at center, rgba(255,255,255,.95), rgba(255,255,255,0) 68%); filter:blur(2px); opacity:0; animation:steamRise 3.4s ease-in-out infinite}
   .steam span:nth-child(1){left:6%}
   .steam span:nth-child(2){left:34%; animation-delay:1.25s}
   .steam span:nth-child(3){left:60%; animation-delay:2.5s}
@@ -124,6 +124,11 @@
   .toast.tb3{animation-delay:12s}
   @keyframes toastCycle{0%{opacity:0; transform:translateY(12px)}4%{opacity:1; transform:translateY(0)}21%{opacity:1; transform:translateY(0)}25%{opacity:0; transform:translateY(-10px)}100%{opacity:0; transform:translateY(-10px)}}
   .tdot{width:9px; height:9px; border-radius:50%; margin-top:5px; flex:none}
+  .tava{width:30px; height:30px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; margin-top:1px}
+  .tava svg{width:19px; height:19px; display:block}
+  .tava.user{background:#2E9BE6}
+  .tava.muse{background:#0A2540}
+  .tava.agents{background:#3FA34D}
   .tdot.blue{background:var(--blue)}
   .tdot.green{background:#2E9E4F}
   .tdot.pulse{animation:pulse 1.6s ease-in-out infinite}
@@ -286,7 +291,6 @@
     .toasts.a, .toasts.b{left:12px; right:auto; bottom:96px; width:min(270px,74vw); margin:0; transform:none; animation:none}
     .bgwrap{order:3; position:relative; left:auto; bottom:auto; transform:none; width:100%; height:250px; aspect-ratio:auto; min-height:0}
     .hero img.bg{object-fit:cover; object-position:50% 100%}
-    .term, .steam{display:none}
     .hero::before{display:none}
     section{margin-top:84px}
   }
@@ -321,24 +325,24 @@
   </div>
   <div class="toasts a" aria-hidden="true">
     <div class="toast ta">
-      <span class="tdot blue"></span>
+      <span class="tava user"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6" fill="#fff"/><path d="M5 19.5c.8-3.4 3.6-5 7-5s6.2 1.6 7 5" fill="#fff"/></svg></span>
       <div class="tbody"><div class="ttop"><b>Nishant</b><span class="tpill sent">Sent</span></div>
       <p>Spec sent from the laptop</p></div>
     </div>
   </div>
   <div class="toasts b" aria-hidden="true">
     <div class="toast tb1">
-      <span class="tdot blue"></span>
+      <span class="tava muse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L14.2 9.8 L21 12 L14.2 14.2 L12 21 L9.8 14.2 L3 12 L9.8 9.8 Z" fill="#fff"/></svg></span>
       <div class="tbody"><div class="ttop"><b>Muse</b><span class="tpill sent">Breaking it down</span></div>
       <p>One spec, split into 3 agent briefs</p></div>
     </div>
     <div class="toast tb2">
-      <span class="tdot green pulse"></span>
+      <span class="tava agents"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="8" width="15" height="10.5" rx="3" fill="#fff"/><circle cx="9.3" cy="13.2" r="1.5" fill="#3FA34D"/><circle cx="14.7" cy="13.2" r="1.5" fill="#3FA34D"/><path d="M12 8V5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="3.8" r="1.4" fill="#fff"/></svg></span>
       <div class="tbody"><div class="ttop"><b>Agents 1 · 2 · 3</b><span class="tpill run">Running</span></div>
       <p>Goose builds · Tests run · Verify checks</p></div>
     </div>
     <div class="toast tb3">
-      <span class="tdot green"></span>
+      <span class="tava muse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L14.2 9.8 L21 12 L14.2 14.2 L12 21 L9.8 14.2 L3 12 L9.8 9.8 Z" fill="#fff"/></svg></span>
       <div class="tbody"><div class="ttop"><b>Muse</b><span class="tpill done">Done</span></div>
       <p>All 3 briefs in. The report is in the journal</p></div>
     </div>
