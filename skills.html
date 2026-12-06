@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills · AI Lab · Experiments Journal</title>
+<meta name="description" content="The skills the AI Lab runs on: design, architecture, build, testing, writing and media playbooks the agents load per job, each one security-audited before install.">
+<style>
+  :root{
+    --bg:#F6F5F0; --panel:#FFFFFF; --line:#E5E3DE; --dash:#D8D8D8;
+    --ink:#0A2540; --body:#55585E; --muted:#8A8A8A;
+    --blue:#2E9BE6; --green-bg:#E6F4EA; --green:#1E7A34;
+    --amber-bg:#FFF3D6; --amber:#8A5A00; --grey-bg:#F0F0F0;
+    --shadow:0 1px 2px rgba(10,37,64,.05), 0 12px 32px rgba(10,37,64,.07);
+    --serif:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--bg); color:var(--body); font-family:var(--sans); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
+  body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background-image:linear-gradient(rgba(10,37,64,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(10,37,64,.05) 1px, transparent 1px); background-size:56px 56px; -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%)}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 28px 22px}
+  a{color:var(--ink); text-decoration-color:#C9C7BF; text-underline-offset:3px}
+  a:hover{text-decoration-color:var(--ink)}
+  :focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+
+  /* top bar */
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:26px 0 0}
+  .wordmark{font-family:var(--serif); font-size:27px; color:var(--ink); letter-spacing:.01em}
+  .wordmark span{color:var(--muted)}
+  .topnav{display:flex; align-items:center; gap:22px; font-size:14.5px}
+  .topnav a{color:var(--body); text-decoration:none}
+  .topnav a:hover{color:var(--ink)}
+  .btn{display:inline-block; background:#111; color:#fff; border-radius:999px; padding:10px 20px; font-size:14.5px; font-weight:500; text-decoration:none; box-shadow:0 1px 2px rgba(0,0,0,.15)}
+  .btn:hover{background:#000; color:#fff}
+
+  /* hero — full-bleed pixel landscape, hard cut to cream below */
+  .hero{position:relative; overflow:hidden; background:#3B8EE8}
+  .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 100%; image-rendering:pixelated; animation:drift 38s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:scale(1)}to{transform:scale(1.055) translateY(-5px)}}
+  .hero::before{display:none}
+  .hero .topnav a.btn{color:#0A2540}
+  .hero .topnav a.btn:hover{color:#000}
+
+  /* translucent nav bar over the hero art */
+  .hero .topbar{background:rgba(255,255,255,.55); backdrop-filter:blur(12px) saturate(1.25); -webkit-backdrop-filter:blur(12px) saturate(1.25); border:1px solid rgba(255,255,255,.55); border-radius:16px; padding:12px 20px; box-shadow:0 8px 28px rgba(10,37,64,.12)}
+  .hero-in{position:relative; z-index:1; padding-bottom:96px}
+  .hero header{padding-top:52px}
+  .hero .wordmark{color:#0A2540}
+  .hero .wordmark span{color:rgba(10,37,64,.52)}
+  .hero .topnav a{color:rgba(10,37,64,.78)}
+  .hero .topnav a:hover{color:#0A2540}
+  .hero .btn{background:#fff; color:#0A2540; box-shadow:0 1px 2px rgba(0,0,0,.18)}
+  .hero .btn:hover{background:#fff; color:#000}
+  .hero .eyebrow{color:rgba(10,37,64,.62)}
+  .hero h1{color:#0A2540; text-shadow:0 1px 18px rgba(255,255,255,.38)}
+  .hero h1 .grey{color:rgba(10,37,64,.45)}
+  .hero .sub{color:rgba(10,37,64,.82); text-shadow:0 1px 14px rgba(255,255,255,.42)}
+  .hero .cta-link{color:#0A2540; text-decoration-color:rgba(10,37,64,.4)}
+
+  /* agent notification toasts — the laptop ↔ lab loop, live */
+  .toasts{position:absolute; right:4vw; bottom:42px; width:332px; z-index:2; display:grid}
+  .toast{grid-area:1/1; display:flex; gap:11px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 32px rgba(10,37,64,.16); padding:13px 16px; opacity:0; animation:toastCycle 12s ease-in-out infinite}
+  .toast.t2{animation-delay:4s}
+  .toast.t3{animation-delay:8s}
+  @keyframes toastCycle{0%{opacity:0; transform:translateY(12px)}5%{opacity:1; transform:translateY(0)}29%{opacity:1; transform:translateY(0)}33.5%{opacity:0; transform:translateY(-10px)}100%{opacity:0; transform:translateY(-10px)}}
+  .tdot{width:9px; height:9px; border-radius:50%; margin-top:5px; flex:none}
+  .tdot.blue{background:var(--blue)}
+  .tdot.green{background:#2E9E4F}
+  .tdot.pulse{animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,158,79,.35)}50%{box-shadow:0 0 0 6px rgba(46,158,79,0)}}
+  .tbody{flex:1}
+  .ttop{display:flex; justify-content:space-between; align-items:center; gap:10px}
+  .ttop b{font-size:14px; color:var(--ink); font-weight:600}
+  .toast p{font-size:13.5px; color:var(--body); margin-top:1px; line-height:1.45}
+  .tpill{font-size:10.5px; font-weight:600; border-radius:999px; padding:2.5px 9px; white-space:nowrap}
+  .tpill.sent{background:#EAF1FC; color:var(--blue)}
+  .tpill.run, .tpill.done{background:var(--green-bg); color:var(--green)}
+
+  /* hero */
+  header{padding:84px 0 30px; max-width:900px}
+  .eyebrow{font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:22px}
+  h1{font-size:60px; line-height:1.05; letter-spacing:-.02em; font-weight:500; color:var(--ink)}
+  h1 .grey{color:#9A9A9A}
+  .sub{margin-top:24px; font-size:19px; max-width:700px}
+  .cta-row{margin-top:32px; display:flex; align-items:center; gap:22px; flex-wrap:wrap}
+  .cta-row .btn{font-size:15.5px; padding:12px 24px}
+  .cta-link{font-size:15.5px; font-weight:500}
+  .badges{margin-top:38px; display:flex; flex-wrap:wrap; gap:10px}
+  .pill{display:inline-flex; align-items:center; gap:7px; border-radius:999px; padding:6px 14px; font-size:13px; font-weight:500; border:1px solid var(--line); background:var(--panel); color:var(--body)}
+  .pill .dot{width:8px; height:8px; border-radius:50%; background:var(--muted)}
+  .pill.green{background:var(--green-bg); border-color:transparent; color:var(--green)}
+  .pill.green .dot{background:#2E9E4F}
+  .pill.amber{background:var(--amber-bg); border-color:transparent; color:var(--amber)}
+  .pill.amber .dot{background:#D9930D}
+  .pill.blue{background:#EAF1FC; border-color:transparent; color:var(--blue)}
+  .pill.blue .dot{background:var(--blue)}
+
+  /* the board — how work flows */
+  .board{background:var(--panel); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:30px 32px 34px; margin-top:54px}
+  .board-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:6px}
+  .board-head h2{font-size:21px; font-weight:500; color:var(--ink); letter-spacing:-.01em}
+  .board-head p{font-size:14.5px; color:var(--muted)}
+  .cols{display:grid; grid-template-columns:1fr 1fr 1fr; margin-top:18px}
+  .col{padding:0 22px}
+  .col:first-child{padding-left:0}
+  .col:last-child{padding-right:0}
+  .col + .col{border-left:1px dashed var(--dash)}
+  .col-head{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; font-weight:600; margin-bottom:16px}
+  .col-head .n{letter-spacing:0; font-weight:500}
+  .task{background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:0 1px 2px rgba(0,0,0,.04); padding:14px 16px 15px; position:relative}
+  .task + .task{margin-top:22px}
+  .task + .task::before{content:""; position:absolute; left:26px; top:-22px; height:22px; border-left:2px dashed #B9D2F5}
+  .task .who{display:inline-block; font-size:10.5px; font-weight:600; letter-spacing:.04em; border-radius:999px; padding:3px 9px; margin-bottom:8px; background:var(--grey-bg); color:#6B6B6B; border:1px solid var(--line)}
+  .task .who.agent{background:#EAF1FC; color:var(--blue); border-color:transparent}
+  .task .who.approval{background:var(--amber-bg); color:var(--amber); border-color:transparent}
+  .task h3{font-size:15px; font-weight:500; color:var(--ink); line-height:1.35}
+  .task p{font-size:13.5px; color:var(--muted); line-height:1.5; margin-top:4px}
+
+  /* sections */
+  section{margin-top:120px}
+  .sec-head{max-width:760px; margin-bottom:38px}
+  .sec-head h2{font-size:42px; line-height:1.12; letter-spacing:-.02em; font-weight:500; color:var(--ink); margin-top:14px}
+  .sec-head h2 .grey{color:#9A9A9A}
+  .sec-head p{margin-top:14px; font-size:17.5px}
+
+  /* lab grid + metric tiles */
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:26px 26px 24px}
+  .card .tag{font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:12px}
+  .card h3{font-size:18px; font-weight:500; color:var(--ink); letter-spacing:-.01em; margin-bottom:8px}
+  .cicon{width:38px; height:38px; border:1px solid var(--line); border-radius:11px; background:#FBFBF8; display:grid; place-items:center; color:var(--ink); margin-bottom:14px}
+  .cicon svg{width:20px; height:20px}
+  .card p{font-size:15px; line-height:1.6}
+  .metrics{display:flex; gap:0; margin:4px 0 14px}
+  .metric{padding-right:22px}
+  .metric + .metric{border-left:1px solid var(--line); padding-left:22px}
+  .metric .num{font-size:34px; font-weight:500; color:var(--ink); letter-spacing:-.01em; font-variant-numeric:tabular-nums; line-height:1.1}
+  .metric .lbl{font-size:12.5px; color:var(--muted); margin-top:2px}
+
+  /* film */
+  .film-panel{background:var(--panel); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:22px}
+  video{width:100%; display:block; border-radius:12px; background:#000}
+  .film-cap{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:18px 6px 4px}
+  .film-cap p{font-size:15px}
+  .film-cap a{font-weight:500; white-space:nowrap}
+
+  /* experiments */
+  .exp{padding:44px 0; border-top:1px solid var(--line)}
+  .exp:first-of-type{border-top:none; padding-top:6px}
+  .exp .meta{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+  .exp h3{font-size:30px; line-height:1.2; letter-spacing:-.015em; font-weight:500; color:var(--ink); max-width:820px}
+  .exp .body{margin-top:14px; max-width:760px; font-size:16.5px}
+  .verdict{margin-top:20px; max-width:820px; background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:18px 22px; font-size:15.5px; color:var(--body)}
+  .verdict b{color:var(--ink)}
+
+  /* experiments timeline — one rail, status nodes */
+  .timeline{position:relative}
+  .timeline::before{content:""; position:absolute; left:9px; top:18px; bottom:18px; width:2px; background:var(--line); border-radius:2px}
+  .timeline .exp{border-top:none; padding:30px 0; padding-left:46px; position:relative}
+  .timeline .exp:first-of-type{padding-top:10px}
+  .timeline .exp::before{content:""; position:absolute; left:2px; top:36px; width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid #C9C7BF; z-index:1}
+  .timeline .exp:first-of-type::before{top:16px}
+  .timeline .exp.done::before{background:#2E9E4F; border-color:#2E9E4F}
+  .timeline .exp.live::before{background:var(--blue); border-color:var(--blue); animation:pulse 1.8s ease-in-out infinite}
+  .pill .dot.pulse{animation:pulse 1.6s ease-in-out infinite}
+
+  /* cofounder-style motion: hero rises in, sections reveal on scroll */
+  .hero-in > *{animation:riseIn .8s ease both}
+  .hero-in > *:nth-child(2){animation-delay:.08s}
+  .hero-in > *:nth-child(3){animation-delay:.16s}
+  .hero-in > *:nth-child(4){animation-delay:.24s}
+  @keyframes riseIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+  .js .rv{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease}
+  .js .rv.in{opacity:1; transform:none}
+
+  /* house rules */
+  .rule-rows{display:flex; flex-direction:column; gap:10px; max-width:900px}
+  .rule{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:17px 22px; font-size:16px}
+  .rule b{color:var(--ink); font-weight:500}
+
+  footer{margin-top:120px; border-top:1px solid var(--line); padding-top:28px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:14px; color:var(--muted)}
+  footer .wordmark{font-size:21px}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr}
+    .col{padding:0}
+    .col + .col{border-left:none; border-top:1px dashed var(--dash); margin-top:26px; padding-top:24px}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    h1{font-size:40px}
+    header{padding-top:52px}
+    .sec-head h2{font-size:32px}
+    .exp h3{font-size:24px}
+    .grid{grid-template-columns:1fr}
+    .topnav a:not(.btn){display:none}
+    .topbar{align-items:flex-start}
+    .wordmark{font-size:22px; line-height:1.25}
+    .topnav .btn{white-space:nowrap; padding:8px 15px; font-size:13.5px; flex:none}
+    .hero{display:flex; flex-direction:column; background:linear-gradient(180deg,#AED6F5,#E6F2FC)}
+    .hero-in{order:1; padding-bottom:30px}
+    .toasts{order:2; position:static; width:auto; margin:0 28px 26px}
+    .hero img.bg{order:3; position:relative; inset:auto; width:100%; height:250px; object-position:50% 100%}
+    .hero::before{display:none}
+    section{margin-top:84px}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} .hero img.bg, .toast, .tdot.pulse, .hero-in > *{animation:none !important} .toast.t1{opacity:1} .js .rv{opacity:1 !important; transform:none !important} }
+  .grassband{position:relative; overflow:hidden; margin-top:0; height:216px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:30px; background:url('media/meadow-strip.webp') center/cover no-repeat; image-rendering:pixelated}
+  .grassband .scene{position:absolute; inset:0; width:100%; height:100%; z-index:0}
+  .gb-text{font-size:13.5px; color:#2F5D23; letter-spacing:.01em; position:relative; z-index:2}
+  .beewrap{position:absolute; top:24px; left:0; width:38px; z-index:2; animation:beeFly 26s linear infinite}
+  .bee{animation:beeBob .8s ease-in-out infinite alternate}
+  @keyframes beeBob{from{transform:translateY(-9px)}to{transform:translateY(10px)}}
+  @keyframes beeFly{0%{transform:translate(-70px,18px)}16%{transform:translate(17vw,-16px)}34%{transform:translate(36vw,20px)}52%{transform:translate(55vw,-18px)}70%{transform:translate(74vw,18px)}86%{transform:translate(90vw,-14px)}100%{transform:translate(107vw,14px)}}
+  .bee .wing{transform-origin:50% 90%; animation:flutter .18s ease-in-out infinite alternate}
+  @keyframes flutter{from{transform:rotate(-16deg)}to{transform:rotate(22deg)}}
+  @keyframes legSwing{from{transform:rotate(-20deg)}to{transform:rotate(22deg)}}
+  @media (prefers-reduced-motion: reduce){.beewrap, .bee, .bee .wing, .beewrap{left:60%}}
+  .topbar{background:rgba(255,255,255,.72); backdrop-filter:blur(12px) saturate(1.25); -webkit-backdrop-filter:blur(12px) saturate(1.25); border:1px solid rgba(255,255,255,.65); border-radius:16px; padding:10px 12px 10px 22px; box-shadow:0 8px 28px rgba(10,37,64,.12)}
+  .topbar.nav{position:sticky; top:12px; z-index:60; margin-top:18px}
+  .topbar .topnav a.btn{color:#fff}
+
+  .grassband{height:320px}
+
+  /* v38: natural bee flight + butterflies */
+  .beewrap{top:0; animation:beeFly 32s ease-in-out infinite}
+  .bee{animation:beeBob .45s ease-in-out infinite alternate}
+  @keyframes beeBob{from{transform:translateY(-2.5px) rotate(-2deg)}to{transform:translateY(2.5px) rotate(2deg)}}
+  @keyframes beeFly{
+    0%{transform:translate(-70px,150px) rotate(5deg)}
+    10%{transform:translate(12vw,118px) rotate(-4deg)}
+    14%{transform:translate(13.5vw,121px) rotate(0deg)}
+    24%{transform:translate(25vw,172px) rotate(6deg)}
+    34%{transform:translate(37vw,128px) rotate(-5deg)}
+    39%{transform:translate(38vw,131px) rotate(0deg)}
+    50%{transform:translate(51vw,186px) rotate(5deg)}
+    61%{transform:translate(62vw,138px) rotate(-4deg)}
+    72%{transform:translate(73vw,192px) rotate(6deg)}
+    77%{transform:translate(74vw,189px) rotate(0deg)}
+    88%{transform:translate(88vw,148px) rotate(-4deg)}
+    100%{transform:translate(107vw,168px) rotate(3deg)}
+  }
+  .bfly{position:absolute; z-index:2; pointer-events:none}
+  .bfly svg{display:block; width:100%; height:auto}
+  .bfly .wgl{transform-box:fill-box; transform-origin:100% 50%; animation:flapW .3s ease-in-out infinite alternate}
+  .bfly .wgr{transform-box:fill-box; transform-origin:0% 50%; animation:flapW .3s ease-in-out infinite alternate}
+  @keyframes flapW{from{transform:scaleX(1)}to{transform:scaleX(.38)}}
+  .bfly.b1{width:34px; right:16%; top:118px; animation:bflyFloat1 9s ease-in-out infinite}
+  .bfly.b2{width:26px; right:27%; top:178px; animation:bflyFloat2 11s ease-in-out infinite}
+  @keyframes bflyFloat1{0%,100%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(-16px,-13px) rotate(3deg)}55%{transform:translate(7px,-5px) rotate(-2deg)}80%{transform:translate(-9px,7px) rotate(4deg)}}
+  @keyframes bflyFloat2{0%,100%{transform:translate(0,0) rotate(3deg)}30%{transform:translate(13px,-10px) rotate(-4deg)}60%{transform:translate(-11px,-3px) rotate(2deg)}85%{transform:translate(5px,8px) rotate(-3deg)}}
+  @media (prefers-reduced-motion: reduce){.bfly{animation:none} .bfly .wgl, .bfly .wgr{animation:none}}
+
+  .grassband{height:320px}
+  .grassband::before{content:""; position:absolute; top:0; left:0; right:0; height:120px; background:linear-gradient(180deg, rgba(246,245,240,.95), rgba(246,245,240,0)); z-index:1}
+  .footline{position:absolute; top:0; left:50%; transform:translateX(-50%); width:min(1240px,100%); padding:24px 28px 0; display:flex; justify-content:space-between; align-items:baseline; gap:20px; flex-wrap:wrap; z-index:3; font-size:14px; color:rgba(10,37,64,.78)}
+  .footline .wm{font-family:var(--serif); font-size:21px; color:var(--ink)}
+  .footline .wm span{color:rgba(10,37,64,.55)}
+  .beewrap{top:0; animation:beeFly 32s ease-in-out infinite}
+  .bee{animation:beeBob .45s ease-in-out infinite alternate}
+  @keyframes beeBob{from{transform:translateY(-2.5px) rotate(-2deg)}to{transform:translateY(2.5px) rotate(2deg)}}
+  @keyframes beeFly{0%{transform:translate(-70px,150px) rotate(5deg)}10%{transform:translate(12vw,118px) rotate(-4deg)}14%{transform:translate(13.5vw,121px) rotate(0deg)}24%{transform:translate(25vw,172px) rotate(6deg)}34%{transform:translate(37vw,128px) rotate(-5deg)}39%{transform:translate(38vw,131px) rotate(0deg)}50%{transform:translate(51vw,186px) rotate(5deg)}61%{transform:translate(62vw,138px) rotate(-4deg)}72%{transform:translate(73vw,192px) rotate(6deg)}77%{transform:translate(74vw,189px) rotate(0deg)}88%{transform:translate(88vw,148px) rotate(-4deg)}100%{transform:translate(107vw,168px) rotate(3deg)}}
+  .bfly{position:absolute; z-index:2; pointer-events:none}
+  .bfly svg{display:block; width:100%; height:auto}
+  .bfly .wgl{transform-box:fill-box; transform-origin:100% 50%; animation:flapW .3s ease-in-out infinite alternate}
+  .bfly .wgr{transform-box:fill-box; transform-origin:0% 50%; animation:flapW .3s ease-in-out infinite alternate}
+  @keyframes flapW{from{transform:scaleX(1)}to{transform:scaleX(.38)}}
+  .bfly.b1{width:34px; right:16%; top:118px; animation:bflyFloat1 9s ease-in-out infinite}
+  .bfly.b2{width:26px; right:27%; top:178px; animation:bflyFloat2 11s ease-in-out infinite}
+  @keyframes bflyFloat1{0%,100%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(-16px,-13px) rotate(3deg)}55%{transform:translate(7px,-5px) rotate(-2deg)}80%{transform:translate(-9px,7px) rotate(4deg)}}
+  @keyframes bflyFloat2{0%,100%{transform:translate(0,0) rotate(3deg)}30%{transform:translate(13px,-10px) rotate(-4deg)}60%{transform:translate(-11px,-3px) rotate(2deg)}85%{transform:translate(5px,8px) rotate(-3deg)}}
+  .cat{margin-top:64px}
+  .cat:first-of-type{margin-top:8px}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="topbar nav">
+    <a class="wordmark" href="index.html" style="text-decoration:none">AI Lab</a>
+    <nav class="topnav">
+      <a href="index.html#lab">The Lab</a>
+      <a href="index.html#film">The Film</a>
+      <a href="index.html#experiments">Experiments</a>
+      <a href="open-source.html">Open Source</a>
+      <a href="skills.html" aria-current="page" style="color:var(--ink); font-weight:600">Skills</a>
+      <a class="btn" href="index.html#guide">All chapters</a>
+    </nav>
+  </div>
+
+  <header style="padding:72px 0 8px">
+    <div class="eyebrow">The Toolbox · Skills</div>
+    <h1 style="font-size:clamp(38px,4.6vw,58px); line-height:1.06; letter-spacing:-.02em; font-weight:500; color:var(--ink)">Skills the lab runs on. <span style="color:#9A978C">Loaded per job, audited before install.</span></h1>
+    <p style="margin-top:20px; font-size:18px; line-height:1.6; color:var(--body); max-width:640px">A skill is a reusable playbook an agent loads for one kind of job: the steps, the checks, the taste. These are the ones this lab and this journal actually use, grouped by the work they do.</p>
+  </header>
+
+  <section class="cat"><div class="sec-head"><div class="eyebrow">Category</div><h2 style="font-size:34px">Design <span class="grey">how it should look and read.</span></h2></div><div class="grid"><div class="card"><div class="tag">UX review</div><h3>Sally, BMAD UX Designer</h3><p>The reviewer. Her pass over this journal set the type scale, the contrast calls and the meadow footer, and talked the headline out of going white.</p></div><div class="card"><div class="tag">Design system</div><h3>UI/UX Pro Max</h3><p>Design intelligence for layout, type and color systems. Won a head-to-head trial against the official alternative on a live page.</p></div><div class="card"><div class="tag">Interfaces</div><h3>Anthropic Frontend Design</h3><p>Interface design and polish, from the official Anthropic skill set. The runner-up in the same trial, still on the bench.</p></div><div class="card"><div class="tag">Composition</div><h3>Web Design Composition</h3><p>Whole-screen composition rules: what goes where, how much air it gets, and what the eye hits first.</p></div></div></section>
+  <section class="cat"><div class="sec-head"><div class="eyebrow">Category</div><h2 style="font-size:34px">Architecture <span class="grey">how it should hold together.</span></h2></div><div class="grid"><div class="card"><div class="tag">Adversarial review</div><h3>BMAD Architect</h3><p>Attacks a design before the world does. The lab design survived two reviews: 23 findings, then six must-fixes, all applied.</p></div><div class="card"><div class="tag">Diagrams</div><h3>Archify</h3><p>Architecture diagrams with quality gates. The diagram in the Design chapter passed all four gates before it shipped.</p></div><div class="card"><div class="tag">Method</div><h3>BMAD Method</h3><p>The framework the reviewers come from: named roles, written verdicts, evidence over opinion.</p></div></div></section>
+  <section class="cat"><div class="sec-head"><div class="eyebrow">Category</div><h2 style="font-size:34px">Build <span class="grey">how the work gets done.</span></h2></div><div class="grid"><div class="card"><div class="tag">Orchestration</div><h3>Agent Driver</h3><p>Drives the coding-agent workers: briefs in, verified results out. Most of this site, and the lab build book, came through it.</p></div><div class="card"><div class="tag">Setup</div><h3>Custom Connector Setup</h3><p>Connects a new service through its API, with the credential kept in the secure flow, never in chat or code.</p></div></div></section>
+  <section class="cat"><div class="sec-head"><div class="eyebrow">Category</div><h2 style="font-size:34px">Testing and QA <span class="grey">how done gets proven.</span></h2></div><div class="grid"><div class="card"><div class="tag">Browser QA</div><h3>Anthropic Webapp Testing</h3><p>Playwright checks against the rendered page: the words, the icons, whether the animations actually move. The hero on this site is verified with it.</p></div><div class="card"><div class="tag">Reader trials</div><h3>Persona UX Testing</h3><p>Runs a page past simulated reader personas and reports where each one gets stuck or gives up.</p></div><div class="card"><div class="tag">Contracts</div><h3>API Testing</h3><p>Generated cases and contract checks for changed endpoints, with an auth matrix, so integrations fail in testing, not in public.</p></div><div class="card"><div class="tag">Gatekeeping</div><h3>Security Audit</h3><p>Every new skill is audited before it is installed: files inventoried, scripts read, network calls and credential access flagged. Two candidates have failed it and never joined.</p></div></div></section>
+  <section class="cat"><div class="sec-head"><div class="eyebrow">Category</div><h2 style="font-size:34px">Writing <span class="grey">how it should sound.</span></h2></div><div class="grid"><div class="card"><div class="tag">Prose</div><h3>Humanizer</h3><p>Strips AI-writing patterns from drafts. Its pass over this journal removed 62 em dashes and left every fact, number and name alone.</p></div></div></section>
+  <section class="cat"><div class="sec-head"><div class="eyebrow">Category</div><h2 style="font-size:34px">Media <span class="grey">how it gets shown.</span></h2></div><div class="grid"><div class="card"><div class="tag">Film</div><h3>Knowledge Video</h3><p>Turns research into narrated explainer films: script, storyboard, render. Both films on this site were made with it.</p></div></div></section>
+  <p style="color:var(--muted); font-size:15px; padding:26px 0 30px">The list grows one audited skill at a time. Nothing joins the toolbox on a star count alone.</p>
+</div>
+
+<div class="grassband"><div class="footline"><span class="wm">AI Lab <span>· Experiments Journal</span></span><span>Built and run by Nishant Adhikari · Entries are added as experiments conclude.</span></div><div class="beewrap"><div class="bee"><svg viewBox="0 0 38 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse class="wing" cx="15" cy="7" rx="7" ry="4.5" fill="#FFFFFF" opacity=".9"/><ellipse class="wing" cx="24" cy="6" rx="6" ry="4" fill="#FFFFFF" opacity=".7"/><rect x="6" y="12" width="24" height="13" rx="6.5" fill="#FFC93C"/><rect x="13" y="12" width="5" height="13" fill="#26221F"/><rect x="22" y="12" width="5" height="13" fill="#26221F"/><circle cx="31" cy="17" r="4.6" fill="#26221F"/><rect x="2" y="17" width="4" height="3" fill="#26221F"/></svg></div></div><div class="bfly b1" aria-hidden="true"><svg viewBox="0 0 32 26"><g class="wgl"><ellipse cx="9" cy="9" rx="8" ry="6" fill="#F2A541"/><ellipse cx="10" cy="18" rx="6" ry="4.5" fill="#F2A541" opacity=".75"/></g><g class="wgr"><ellipse cx="23" cy="9" rx="8" ry="6" fill="#F2A541"/><ellipse cx="22" cy="18" rx="6" ry="4.5" fill="#F2A541" opacity=".75"/></g><rect x="14.6" y="5" width="2.8" height="15" rx="1.4" fill="#26221F"/><circle cx="16" cy="4.4" r="2.2" fill="#26221F"/></svg></div><div class="bfly b2" aria-hidden="true"><svg viewBox="0 0 32 26"><g class="wgl"><ellipse cx="9" cy="9" rx="8" ry="6" fill="#7FB8EC"/><ellipse cx="10" cy="18" rx="6" ry="4.5" fill="#7FB8EC" opacity=".75"/></g><g class="wgr"><ellipse cx="23" cy="9" rx="8" ry="6" fill="#7FB8EC"/><ellipse cx="22" cy="18" rx="6" ry="4.5" fill="#7FB8EC" opacity=".75"/></g><rect x="14.6" y="5" width="2.8" height="15" rx="1.4" fill="#26221F"/><circle cx="16" cy="4.4" r="2.2" fill="#26221F"/></svg></div><div class="gb-text">Made using AI Lab</div></div>
+</body>
+</html>

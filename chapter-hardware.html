@@ -65,6 +65,35 @@
   .footline .wm{font-family:var(--serif); font-size:21px; color:var(--ink)}
   .footline .wm span{color:rgba(10,37,64,.55)}
   .footline a{color:var(--body); text-decoration:none; font-weight:500}
+
+  /* v38: natural bee flight + butterflies */
+  .beewrap{top:0; animation:beeFly 32s ease-in-out infinite}
+  .bee{animation:beeBob .45s ease-in-out infinite alternate}
+  @keyframes beeBob{from{transform:translateY(-2.5px) rotate(-2deg)}to{transform:translateY(2.5px) rotate(2deg)}}
+  @keyframes beeFly{
+    0%{transform:translate(-70px,150px) rotate(5deg)}
+    10%{transform:translate(12vw,118px) rotate(-4deg)}
+    14%{transform:translate(13.5vw,121px) rotate(0deg)}
+    24%{transform:translate(25vw,172px) rotate(6deg)}
+    34%{transform:translate(37vw,128px) rotate(-5deg)}
+    39%{transform:translate(38vw,131px) rotate(0deg)}
+    50%{transform:translate(51vw,186px) rotate(5deg)}
+    61%{transform:translate(62vw,138px) rotate(-4deg)}
+    72%{transform:translate(73vw,192px) rotate(6deg)}
+    77%{transform:translate(74vw,189px) rotate(0deg)}
+    88%{transform:translate(88vw,148px) rotate(-4deg)}
+    100%{transform:translate(107vw,168px) rotate(3deg)}
+  }
+  .bfly{position:absolute; z-index:2; pointer-events:none}
+  .bfly svg{display:block; width:100%; height:auto}
+  .bfly .wgl{transform-box:fill-box; transform-origin:100% 50%; animation:flapW .3s ease-in-out infinite alternate}
+  .bfly .wgr{transform-box:fill-box; transform-origin:0% 50%; animation:flapW .3s ease-in-out infinite alternate}
+  @keyframes flapW{from{transform:scaleX(1)}to{transform:scaleX(.38)}}
+  .bfly.b1{width:34px; right:16%; top:118px; animation:bflyFloat1 9s ease-in-out infinite}
+  .bfly.b2{width:26px; right:27%; top:178px; animation:bflyFloat2 11s ease-in-out infinite}
+  @keyframes bflyFloat1{0%,100%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(-16px,-13px) rotate(3deg)}55%{transform:translate(7px,-5px) rotate(-2deg)}80%{transform:translate(-9px,7px) rotate(4deg)}}
+  @keyframes bflyFloat2{0%,100%{transform:translate(0,0) rotate(3deg)}30%{transform:translate(13px,-10px) rotate(-4deg)}60%{transform:translate(-11px,-3px) rotate(2deg)}85%{transform:translate(5px,8px) rotate(-3deg)}}
+  @media (prefers-reduced-motion: reduce){.bfly{animation:none} .bfly .wgl, .bfly .wgr{animation:none}}
 </style>
 </head>
 <body>
@@ -74,7 +103,7 @@
       <a href="index.html#lab">The Lab</a>
       <a href="index.html#film">The Film</a>
       <a href="index.html#experiments">Experiments</a>
-      <a href="open-source.html">Open Source</a>
+      <a href="open-source.html">Open Source</a><a href="skills.html">Skills</a>
       <a class="btn" href="index.html#guide">All chapters</a>
     </nav>
   </div>
@@ -118,6 +147,6 @@
 <p>Status: the design is final and setup is the queue's current job. It is written up as it happens in <a href="index.html#experiments">Experiment 003</a>.</p></article>
     </main>
   </div>
-  <div class="grassband"><div class="footline"><span class="wm">AI Lab <span>&middot; Experiments Journal</span></span><span><a href="index.html#guide">&larr; All chapters</a> &nbsp;&middot;&nbsp; Built solo, run by agents</span></div><div class="beewrap"><div class="bee"><svg viewBox="0 0 38 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse class="wing" cx="15" cy="7" rx="7" ry="4.5" fill="#FFFFFF" opacity=".9"/><ellipse class="wing" cx="24" cy="6" rx="6" ry="4" fill="#FFFFFF" opacity=".7"/><rect x="6" y="12" width="24" height="13" rx="6.5" fill="#FFC93C"/><rect x="13" y="12" width="5" height="13" fill="#26221F"/><rect x="22" y="12" width="5" height="13" fill="#26221F"/><circle cx="31" cy="17" r="4.6" fill="#26221F"/><rect x="2" y="17" width="4" height="3" fill="#26221F"/></svg></div></div><div class="gb-text">Made using AI Lab</div></div>
+  <div class="grassband"><div class="footline"><span class="wm">AI Lab <span>&middot; Experiments Journal</span></span><span><a href="index.html#guide">&larr; All chapters</a> &nbsp;&middot;&nbsp; Built solo, run by agents</span></div><div class="beewrap"><div class="bee"><svg viewBox="0 0 38 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse class="wing" cx="15" cy="7" rx="7" ry="4.5" fill="#FFFFFF" opacity=".9"/><ellipse class="wing" cx="24" cy="6" rx="6" ry="4" fill="#FFFFFF" opacity=".7"/><rect x="6" y="12" width="24" height="13" rx="6.5" fill="#FFC93C"/><rect x="13" y="12" width="5" height="13" fill="#26221F"/><rect x="22" y="12" width="5" height="13" fill="#26221F"/><circle cx="31" cy="17" r="4.6" fill="#26221F"/><rect x="2" y="17" width="4" height="3" fill="#26221F"/></svg></div></div><div class="bfly b1" aria-hidden="true"><svg viewBox="0 0 32 26"><g class="wgl"><ellipse cx="9" cy="9" rx="8" ry="6" fill="#F2A541"/><ellipse cx="10" cy="18" rx="6" ry="4.5" fill="#F2A541" opacity=".75"/></g><g class="wgr"><ellipse cx="23" cy="9" rx="8" ry="6" fill="#F2A541"/><ellipse cx="22" cy="18" rx="6" ry="4.5" fill="#F2A541" opacity=".75"/></g><rect x="14.6" y="5" width="2.8" height="15" rx="1.4" fill="#26221F"/><circle cx="16" cy="4.4" r="2.2" fill="#26221F"/></svg></div><div class="bfly b2" aria-hidden="true"><svg viewBox="0 0 32 26"><g class="wgl"><ellipse cx="9" cy="9" rx="8" ry="6" fill="#7FB8EC"/><ellipse cx="10" cy="18" rx="6" ry="4.5" fill="#7FB8EC" opacity=".75"/></g><g class="wgr"><ellipse cx="23" cy="9" rx="8" ry="6" fill="#7FB8EC"/><ellipse cx="22" cy="18" rx="6" ry="4.5" fill="#7FB8EC" opacity=".75"/></g><rect x="14.6" y="5" width="2.8" height="15" rx="1.4" fill="#26221F"/><circle cx="16" cy="4.4" r="2.2" fill="#26221F"/></svg></div><div class="gb-text">Made using AI Lab</div></div>
 </body>
 </html>
