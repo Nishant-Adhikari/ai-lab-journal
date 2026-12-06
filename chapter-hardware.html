@@ -6,12 +6,12 @@
 <title>Hardware · AI Lab · Experiments Journal</title>
 <meta name="description" content="Chapter I of how to design an AI lab: the machine it runs on.">
 <style>
-  :root{--bg:#F6F5F0; --panel:#FFFFFF; --ink:#0A2540; --body:#3D4852; --muted:#8A94A6; --line:rgba(10,37,64,.12); --blue:#2563EB; --green:#177245; --green-bg:#E5F4EC; --amber:#9A6A00; --amber-bg:#FBF0D9; --shadow:0 1px 2px rgba(10,37,64,.05), 0 12px 32px -16px rgba(10,37,64,.18); --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+  :root{--bg:#F6F5F0; --panel:#FFFFFF; --ink:#0A2540; --body:#3D4852; --muted:#8A8A8A; --line:#E5E3DE; --blue:#2E9BE6; --green:#177245; --green-bg:#E5F4EC; --amber:#9A6A00; --amber-bg:#FBF0D9; --shadow:0 1px 2px rgba(10,37,64,.05), 0 12px 32px -16px rgba(10,37,64,.18); --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
   *{margin:0; padding:0; box-sizing:border-box}
   body{background:var(--bg); color:var(--body); font-family:var(--sans); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased}
   body::before{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background-image:linear-gradient(rgba(10,37,64,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(10,37,64,.05) 1px, transparent 1px); background-size:56px 56px; -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%)}
   a{color:inherit}
-  .topbar{position:sticky; top:14px; z-index:20; max-width:1760px; margin:14px auto 0; width:94vw; background:rgba(255,255,255,.72); backdrop-filter:blur(12px) saturate(1.25); -webkit-backdrop-filter:blur(12px) saturate(1.25); border:1px solid rgba(255,255,255,.65); border-radius:16px; padding:10px 12px 10px 22px; display:flex; align-items:center; gap:28px; box-shadow:0 8px 28px rgba(10,37,64,.12)}
+  .topbar{position:sticky; top:14px; z-index:20; max-width:1240px; margin:14px auto 0; width:94vw; background:rgba(255,255,255,.72); backdrop-filter:blur(12px) saturate(1.25); -webkit-backdrop-filter:blur(12px) saturate(1.25); border:1px solid rgba(255,255,255,.65); border-radius:16px; padding:10px 12px 10px 22px; display:flex; align-items:center; gap:28px; box-shadow:0 8px 28px rgba(10,37,64,.12)}
   .wordmark{font-family:var(--serif); font-size:21px; color:var(--ink); text-decoration:none; white-space:nowrap}
   .wordmark span{color:var(--muted)}
   .topbar nav{margin-left:auto; display:flex; gap:26px; align-items:center}
@@ -58,6 +58,13 @@
   @keyframes flutter{from{transform:rotate(-16deg)}to{transform:rotate(22deg)}}
   @keyframes legSwing{from{transform:rotate(-20deg)}to{transform:rotate(22deg)}}
   @media (prefers-reduced-motion: reduce){.beewrap, .bee, .bee .wing, .beewrap{left:60%}}
+
+  .grassband{height:320px}
+  .grassband::before{content:""; position:absolute; top:0; left:0; right:0; height:120px; background:linear-gradient(180deg, rgba(246,245,240,.95), rgba(246,245,240,0)); z-index:1}
+  .footline{position:absolute; top:0; left:50%; transform:translateX(-50%); width:min(1240px,100%); padding:24px 28px 0; display:flex; justify-content:space-between; align-items:baseline; gap:20px; flex-wrap:wrap; z-index:3; font-size:14px; color:rgba(10,37,64,.78)}
+  .footline .wm{font-family:var(--serif); font-size:21px; color:var(--ink)}
+  .footline .wm span{color:rgba(10,37,64,.55)}
+  .footline a{color:var(--body); text-decoration:none; font-weight:500}
 </style>
 </head>
 <body>
@@ -111,10 +118,6 @@
 <p>Status: the design is final and setup is the queue's current job. It is written up as it happens in <a href="index.html#experiments">Experiment 003</a>.</p></article>
     </main>
   </div>
-  <div class="foot">
-    <span>AI Lab &middot; Experiments Journal</span>
-    <span><a href="index.html#guide">&larr; All chapters</a> &nbsp;&middot;&nbsp; Built solo, run by agents</span>
-  </div>
-<div class="grassband"><div class="beewrap"><div class="bee"><svg viewBox="0 0 38 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse class="wing" cx="15" cy="7" rx="7" ry="4.5" fill="#FFFFFF" opacity=".9"/><ellipse class="wing" cx="24" cy="6" rx="6" ry="4" fill="#FFFFFF" opacity=".7"/><rect x="6" y="12" width="24" height="13" rx="6.5" fill="#FFC93C"/><rect x="13" y="12" width="5" height="13" fill="#26221F"/><rect x="22" y="12" width="5" height="13" fill="#26221F"/><circle cx="31" cy="17" r="4.6" fill="#26221F"/><rect x="2" y="17" width="4" height="3" fill="#26221F"/></svg></div></div><div class="gb-text">Made using AI Lab</div></div>
+  <div class="grassband"><div class="footline"><span class="wm">AI Lab <span>&middot; Experiments Journal</span></span><span><a href="index.html#guide">&larr; All chapters</a> &nbsp;&middot;&nbsp; Built solo, run by agents</span></div><div class="beewrap"><div class="bee"><svg viewBox="0 0 38 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse class="wing" cx="15" cy="7" rx="7" ry="4.5" fill="#FFFFFF" opacity=".9"/><ellipse class="wing" cx="24" cy="6" rx="6" ry="4" fill="#FFFFFF" opacity=".7"/><rect x="6" y="12" width="24" height="13" rx="6.5" fill="#FFC93C"/><rect x="13" y="12" width="5" height="13" fill="#26221F"/><rect x="22" y="12" width="5" height="13" fill="#26221F"/><circle cx="31" cy="17" r="4.6" fill="#26221F"/><rect x="2" y="17" width="4" height="3" fill="#26221F"/></svg></div></div><div class="gb-text">Made using AI Lab</div></div>
 </body>
 </html>
