@@ -36,11 +36,11 @@
 
   /* hero — full-bleed pixel landscape, hard cut to cream below */
   .hero{position:relative; overflow:hidden; background:#3B8EE8; min-height:min(94vh,1020px); display:flex; flex-direction:column}
-  .bgwrap{position:absolute; left:50%; bottom:0; width:max(102%, 175.5vh); aspect-ratio:2304/1234; min-height:100%; transform:translateX(-50%); transform-origin:50% 100%; z-index:0; will-change:transform}
+  .bgwrap{position:absolute; left:50%; bottom:0; width:max(102%, 175.5vh); aspect-ratio:2304/1008; min-height:100%; transform:translateX(-50%); transform-origin:50% 88%; z-index:0; will-change:transform}
   .hero img.bg{position:absolute; inset:0; width:100%; height:100%; object-fit:fill; image-rendering:pixelated}
-  .term{position:absolute; left:79.6%; top:33.4%; width:4.2%; height:4.4%; background:#0C1724; overflow:hidden}
+  .term{position:absolute; left:79.6%; top:28.6%; width:4.2%; height:5.4%; background:#0C1724; overflow:hidden}
   .term canvas{width:100%; height:100%; display:block; image-rendering:pixelated}
-  .steam{position:absolute; left:30.6%; top:69.2%; width:4.6%; height:11%; pointer-events:none}
+  .steam{position:absolute; left:30.6%; top:74.2%; width:4.6%; height:11%; pointer-events:none}
   .steam span{position:absolute; bottom:0; width:34%; height:58%; border-radius:50%; background:radial-gradient(ellipse at center, rgba(255,255,255,.8), rgba(255,255,255,0) 70%); filter:blur(3px); opacity:0; animation:steamRise 3.8s ease-in-out infinite}
   .steam span:nth-child(1){left:6%}
   .steam span:nth-child(2){left:34%; animation-delay:1.25s}
@@ -55,6 +55,17 @@
   .guide-head p{color:var(--body); font-size:17px; margin-top:12px}
   .chapters{display:grid; grid-template-columns:repeat(3, 1fr); gap:26px; margin-top:50px}
   .chapter{background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:28px 28px 24px; box-shadow:var(--shadow); text-decoration:none; display:block; transition:transform .35s ease}
+  .chapter{transition:transform .38s cubic-bezier(.2,.7,.3,1), box-shadow .38s ease, border-color .38s ease}
+  .chapter:hover{transform:translateY(-7px); box-shadow:0 24px 48px rgba(10,37,64,.16); border-color:rgba(46,155,230,.5)}
+  .chapter:active{transform:translateY(-2px)}
+  .chapter img{transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+  .chapter:hover img{transform:scale(1.045)}
+  .chapter .ch-link{transition:color .3s ease}
+  .chapter .ch-link::after{content:" \2192"; display:inline-block; transition:transform .3s ease}
+  .chapter:hover .ch-link{color:var(--ink)}
+  .chapter:hover .ch-link::after{transform:translateX(5px)}
+  .chapter .ch-t span{transition:color .3s ease}
+  .chapter:hover .ch-t span{color:#2E9BE6}
   .chapter:hover{transform:translateY(-4px)}
   .ch-t{font-size:24px; line-height:1.3; color:var(--ink); font-weight:550}
   .ch-t span{display:block}
@@ -104,8 +115,8 @@
 
   /* agent notification toasts — the laptop ↔ lab loop, live */
   .toasts{position:absolute; width:332px; z-index:2; display:grid; transform:translateX(-50%); animation:bob 7s ease-in-out infinite alternate}
-  .toasts.a{left:21%; bottom:47.5%}
-  .toasts.b{left:77.6%; bottom:31%}
+  .toasts.a{left:21%; bottom:45%}
+  .toasts.b{left:77.6%; bottom:26.5%}
   .toast{grid-area:1/1; display:flex; gap:11px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 32px rgba(10,37,64,.16); padding:13px 16px; opacity:0; animation:toastCycle 16s ease-in-out infinite}
   .toast.ta{animation-delay:0s}
   .toast.tb1{animation-delay:4s}
@@ -182,9 +193,7 @@
   .bnote{color:var(--body)}
   .diagram{margin-top:20px}
   .diagram iframe{width:100%; height:480px; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:var(--shadow)}
-  .dcap{font-size:13.5px; color:var(--muted); margin-top:9px}
-  .dcap a{color:var(--blue)}
-  .card .tag{font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:12px}
+      .card .tag{font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:12px}
   .card h3{font-size:18px; font-weight:500; color:var(--ink); letter-spacing:-.01em; margin-bottom:8px}
   .cicon{width:38px; height:38px; border:1px solid var(--line); border-radius:11px; background:#FBFBF8; display:grid; place-items:center; color:var(--ink); margin-bottom:14px}
   .cicon svg{width:20px; height:20px}
@@ -220,19 +229,21 @@
   /* experiments timeline — one rail, status nodes */
   .timeline{position:relative}
   .timeline::before{content:""; position:absolute; left:9px; top:18px; bottom:18px; width:2px; background:var(--line); border-radius:2px}
-  .timeline .exp{background:var(--panel); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:26px 28px; margin:0 0 18px 46px}
-  .timeline .exp::before{left:-44px; top:30px}
-  .timeline .exp.done{border:1.5px solid #2E9E4F; background:linear-gradient(180deg, rgba(46,158,79,.06), var(--panel) 55%)}
-  .timeline .exp.live{border:1.5px solid #2E9BE6; background:linear-gradient(180deg, rgba(46,155,230,.07), var(--panel) 55%)}
-  .timeline .exp.done::before{border-color:#2E9E4F; background:#E7F6EC}
-  .timeline .exp.live::before{border-color:#2E9BE6; background:#E3F0FB}
-  @media (max-width:760px){ .timeline .exp{margin-left:34px; padding:20px 18px} .timeline .exp::before{left:-32px} }
   .timeline .exp{border-top:none; padding:30px 0; padding-left:46px; position:relative}
   .timeline .exp:first-of-type{padding-top:10px}
   .timeline .exp::before{content:""; position:absolute; left:2px; top:36px; width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid #C9C7BF; z-index:1}
   .timeline .exp:first-of-type::before{top:16px}
   .timeline .exp.done::before{background:#2E9E4F; border-color:#2E9E4F}
   .timeline .exp.live::before{background:var(--blue); border-color:var(--blue); animation:pulse 1.8s ease-in-out infinite}
+  .timeline .exp{background:var(--panel); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:26px 28px; margin:0 0 18px 46px}
+  .timeline .exp:first-of-type{padding-top:26px}
+  .timeline .exp::before{left:-44px; top:27px; background:#fff; border:2px solid #C9C7BF; animation:none}
+  .timeline .exp:first-of-type::before{top:27px}
+  .timeline .exp.done{border:1.5px solid #2E9E4F; background:linear-gradient(180deg, rgba(46,158,79,.06), var(--panel) 55%)}
+  .timeline .exp.live{border:1.5px solid #2E9BE6; background:linear-gradient(180deg, rgba(46,155,230,.07), var(--panel) 55%)}
+  .timeline .exp.done::before{border-color:#2E9E4F; background:#E7F6EC}
+  .timeline .exp.live::before{border-color:#2E9BE6; background:#E3F0FB; animation:pulse 1.8s ease-in-out infinite}
+  @media (max-width:760px){ .timeline .exp{margin-left:34px; padding:20px 18px} .timeline .exp::before{left:-32px} }
   .pill .dot.pulse{animation:pulse 1.6s ease-in-out infinite}
 
   /* cofounder-style motion: hero rises in, sections reveal on scroll */
@@ -293,7 +304,7 @@
   <div class="wrap hero-in">
 
   <div class="topbar">
-    <a class="wordmark" href="index.html" style="text-decoration:none">AI Lab <span>· Experiments Journal</span></a>
+    <a class="wordmark" href="index.html" style="text-decoration:none">AI Lab</a>
     <nav class="topnav">
       <a href="#lab">The Lab</a>
       <a href="#film">The Film</a>
