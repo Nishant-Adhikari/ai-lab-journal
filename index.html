@@ -130,6 +130,11 @@
   /* lab grid + metric tiles */
   .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
   .card{background:var(--panel); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:26px 26px 24px}
+  .bought{margin-top:28px; border-top:1px solid var(--line); padding-top:20px}
+  .bought-h{font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
+  .brow{display:flex; gap:8px 16px; flex-wrap:wrap; padding:6px 0; font-size:15.5px}
+  .bname{font-weight:600; color:var(--ink)}
+  .bnote{color:var(--body)}
   .card .tag{font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:12px}
   .card h3{font-size:18px; font-weight:500; color:var(--ink); letter-spacing:-.01em; margin-bottom:8px}
   .cicon{width:38px; height:38px; border:1px solid var(--line); border-radius:11px; background:#FBFBF8; display:grid; place-items:center; color:var(--ink); margin-bottom:14px}
@@ -359,6 +364,11 @@
         <h3>Survives a power cut alone</h3>
         <p>After an outage it boots, logs in, and restores the whole lab — nobody at the console. Final setup step: pull the plug and prove it.</p>
       </div>
+    </div>
+    <div class="bought">
+      <div class="bought-h">Bought for the lab</div>
+      <div class="brow"><span class="bname">Mac Studio · M5 Max</span><span class="bnote">36 GB memory · 512 GB storage — the machine the whole lab runs on.</span></div>
+      <div class="brow"><span class="bname">StackChan K151</span><span class="bnote">Voice upgrade — later, in Phase 2.</span></div>
     </div>
   </section>
 
