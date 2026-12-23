@@ -346,6 +346,7 @@
   .bgwrap::after{content:""; position:absolute; left:0; right:0; bottom:0; height:130px; background:linear-gradient(180deg, rgba(246,245,240,0) 0%, rgba(246,245,240,.5) 55%, #F6F5F0 100%); z-index:2; pointer-events:none}
   .tst{z-index:3}
   .term{z-index:3}
+  .exp .body b{color:var(--ink); font-weight:600}
 </style>
 </head>
 <body>
@@ -364,6 +365,9 @@
       <a href="#lab">The Lab</a>
       <a href="#film">The Film</a>
       <a href="#experiments">Experiments</a>
+      <a href="benchmarks.html">Benchmarks</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="blogs.html">Blog</a>
       <a href="open-source.html">Open Source</a>
       <a href="skills.html">Skills</a>
       <a class="btn" href="#guide">All chapters</a>
@@ -582,6 +586,22 @@
       </div>
       <h3>Day-one setup + the ten-case spike</h3>
       <p class="body">The queue is on it: bring the Studio up by the runbook, then run ten spike cases. Three are adversarial: a self-contradictory brief, a mid-run kill -9, and a quoting-torture file that must survive byte-identical. It ends with the power-cut test.</p>
+    </article>
+
+    <article class="exp done">
+      <div class="meta">
+        <span class="eyebrow" style="margin:0">Journal · Design · Dec 23, 2026</span>
+        <span class="pill green"><span class="dot"></span>Completed</span>
+      </div>
+      <h3>The lab gets an operating system</h3>
+      <p class="body">The hardware has been home for a month; today the lab's software design closed. Five decisions, all made to be measured rather than believed:</p>
+      <p class="body"><b>The model.</b> The default local model is now Qwen3.6-35B-A3B — a mixture-of-experts model with 35B parameters of which only ~3B are active per token, post-trained for agentic coding. It was not crowned: it is the provisional pick, and it holds the job only until the day-one benchmark speaks. Two challengers run the same suite — the previous default (Qwen3-Coder-30B) and Meta's Muse Glimmer 1.5. Adoption rule: match or beat the baseline on agent tasks, and don't regress speed or memory by more than 10% — or the pick changes.</p>
+      <p class="body"><b>Thinking is a budget.</b> The model's reasoning mode stays off by default. The driver — the agent that dispatches work — weighs each task and turns thinking on only when a wrong first attempt would cost more than the tokens: design calls, unclear debugging, multi-file refactors. Fail twice without thinking and the task is re-dispatched with it on. Every dispatch records the choice and the reason.</p>
+      <p class="body"><b>Every task gets an ID.</b> Work is registered enterprise-style: an immutable task ID at birth, an append-only event log, and a lifecycle that ends in a mandatory <i>verifying</i> state — a task is done when it has been checked, not when a worker says so. Subtasks link to their parent; retries are events, not new tasks.</p>
+      <p class="body"><b>You can watch it think.</b> All agent activity lands in append-only traces — prompts, tool calls, timings, tokens, and the model's own reasoning whenever thinking was on. The viewer is Phoenix, open-source and self-hosted on the same machine; nothing leaves the house. A heavier platform (Langfuse) is the documented scale-up path if evaluations are ever needed.</p>
+      <p class="body"><b>Two standing skills.</b> Benchmarking and health are not one-off chores: a benchmark skill freezes the test suite so every model and every change is measured the same way, and a health skill watches the machine — memory pressure and swap (any swap during a run means the configuration fails the fit test), disk, thermals, services, and an honest countdown to the warranty deadline.</p>
+      <p class="body"><b>Cooling verdict: buy nothing.</b> The machine's own cooling handles this workload; what it needs is clear vents and an open desk, not gadgets. If thermals ever become a real problem, the health data will say so first — decisions from numbers, not vibes.</p>
+      <div class="verdict"><b>Next:</b> the day-one setup run — private bridge up, model pulled, and the <a href="benchmarks.html">first baseline numbers</a> on the board.</div>
     </article>
 
     <article class="exp done">
