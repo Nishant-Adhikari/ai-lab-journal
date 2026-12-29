@@ -1,0 +1,72 @@
+{
+  "seasonDay": 1,
+  "date": "2026-12-29",
+  "workers": [
+    {
+      "name": "Gohan",
+      "lane": "ChatGPT",
+      "points": 55,
+      "jobs": 4,
+      "firstPassPercent": null,
+      "avgLeadMinutes": 8,
+      "interventionsPerJob": 0,
+      "escapes": 0,
+      "note": ""
+    },
+    {
+      "name": "Vegeta",
+      "lane": "Qwen",
+      "points": 18,
+      "jobs": 2,
+      "firstPassPercent": 50,
+      "avgLeadMinutes": null,
+      "interventionsPerJob": 0,
+      "escapes": 1,
+      "note": ""
+    },
+    {
+      "name": "Trunks",
+      "lane": "ChatGPT",
+      "points": 13,
+      "jobs": 1,
+      "firstPassPercent": 100,
+      "avgLeadMinutes": 10,
+      "interventionsPerJob": 0,
+      "escapes": 0,
+      "note": ""
+    },
+    {
+      "name": "Krillin",
+      "lane": "Qwen",
+      "points": 0,
+      "jobs": 0,
+      "firstPassPercent": null,
+      "avgLeadMinutes": null,
+      "interventionsPerJob": null,
+      "escapes": 0,
+      "note": "First job in progress"
+    },
+    {
+      "name": "Piccolo",
+      "lane": "Qwen",
+      "points": 0,
+      "jobs": 0,
+      "firstPassPercent": null,
+      "avgLeadMinutes": null,
+      "interventionsPerJob": null,
+      "escapes": 0,
+      "note": "First job in progress"
+    },
+    {
+      "name": "Beerus",
+      "lane": "ChatGPT",
+      "points": 0,
+      "jobs": 0,
+      "firstPassPercent": null,
+      "avgLeadMinutes": null,
+      "interventionsPerJob": null,
+      "escapes": 0,
+      "note": "Rookie"
+    }
+  ]
+}

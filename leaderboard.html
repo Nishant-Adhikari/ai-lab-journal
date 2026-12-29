@@ -65,6 +65,9 @@
     .wordmark{font-size:22px}
     .topnav .btn{padding:8px 15px; font-size:13.5px}
   }
+  .sync{display:flex; align-items:center; justify-content:flex-end; gap:12px; margin-bottom:12px; font-size:14px}
+  .sync button{border:0; cursor:pointer; font-family:inherit}
+  .sync button:disabled{opacity:.65; cursor:wait}
 </style>
 </head>
 
@@ -87,22 +90,21 @@
   </div>
 
   <header style="padding:72px 0 8px">
-    <div class="eyebrow">Season day 1 · Dec 29, 2026</div>
+    <div class="eyebrow">Season standings</div>
     <h1 style="font-size:clamp(38px,4.6vw,58px); line-height:1.06; letter-spacing:-.02em; font-weight:500; color:var(--ink)">Worker leaderboard</h1>
   </header>
   <main>
-    <div class="board scroll" role="region" aria-label="Season standings" tabindex="0">
-      <table aria-label="Worker standings for December 29, 2026">
+    <div class="board">
+      <div class="sync">
+        <span id="status" role="status"></span>
+        <button class="btn" type="button" id="sync">Sync</button>
+      </div>
+      <div class="scroll" role="region" aria-label="Season standings" tabindex="0">
+      <table aria-label="Worker standings">
       <thead><tr><th scope="col">Rank</th><th scope="col">Worker</th><th scope="col">Lane</th><th scope="col">Points</th><th scope="col">Jobs done</th><th scope="col">First-pass %</th><th scope="col">Avg lead time</th><th scope="col">Interventions/job</th><th scope="col">Escapes</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><th scope="row">Gohan</th><td>ChatGPT</td><td><strong>55</strong></td><td>4</td><td>Tracking</td><td>≈8 min</td><td>0</td><td>0</td></tr>
-        <tr><td>2</td><th scope="row">Vegeta</th><td>Qwen</td><td><strong>18</strong></td><td>2</td><td>50%</td><td>Unmeasured</td><td>0</td><td>1</td></tr>
-        <tr><td>3</td><th scope="row">Trunks</th><td>ChatGPT</td><td><strong>13</strong></td><td>1</td><td>100%</td><td>≈10 min</td><td>0</td><td>0</td></tr>
-        <tr><td>4</td><th scope="row">Krillin<small>First job in progress</small></th><td>Qwen</td><td><strong>0</strong></td><td>0</td><td>—</td><td>—</td><td>—</td><td>0</td></tr>
-        <tr><td>4</td><th scope="row">Piccolo<small>First job in progress</small></th><td>Qwen</td><td><strong>0</strong></td><td>0</td><td>—</td><td>—</td><td>—</td><td>0</td></tr>
-        <tr><td>4</td><th scope="row">Beerus<small>Rookie</small></th><td>ChatGPT</td><td><strong>0</strong></td><td>0</td><td>—</td><td>—</td><td>—</td><td>0</td></tr>
-      </tbody>
+      <tbody></tbody>
       </table>
+      </div>
     </div>
     <section class="board">
       <div class="board-head"><h2>Scoring</h2></div>
@@ -120,5 +122,61 @@
   </main>
   <footer>Quality and speed are scored per job by the driver from Dec 29, 2026.</footer>
 </div>
+<script>
+  const button = document.querySelector('#sync');
+  const stamp = document.querySelector('#status');
+
+  function render({seasonDay, date, workers}) {
+    if (!workers.length) throw new Error('Empty standings');
+    const day = new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
+      month: 'short', day: 'numeric', year: 'numeric'
+    });
+    workers.sort((a, b) => b.points - a.points);
+    let rank;
+    const rows = workers.map((worker, i) => {
+      if (!i || workers[i - 1].points !== worker.points) rank = i + 1;
+      const row = document.createElement('tr');
+      function add(parent, tag, value) {
+        const el = document.createElement(tag);
+        el.textContent = value;
+        parent.append(el);
+        return el;
+      }
+      const cell = value => add(row, 'td', value);
+      cell(rank);
+      const name = add(row, 'th', worker.name);
+      name.scope = 'row';
+      if (worker.note) add(name, 'small', worker.note);
+      cell(worker.lane);
+      add(cell(''), 'strong', worker.points);
+      cell(worker.jobs);
+      cell(worker.firstPassPercent == null ? (worker.jobs ? 'Tracking' : '—') : worker.firstPassPercent + '%');
+      cell(worker.avgLeadMinutes == null ? (worker.jobs ? 'Unmeasured' : '—') : '≈' + worker.avgLeadMinutes + ' min');
+      cell(worker.interventionsPerJob ?? '—');
+      cell(worker.escapes);
+      return row;
+    });
+    document.querySelector('tbody').replaceChildren(...rows);
+    document.querySelector('header .eyebrow').textContent = 'Season day ' + seasonDay + ' · ' + day;
+  }
+
+  async function sync() {
+    button.disabled = true;
+    stamp.textContent = 'Syncing…';
+    try {
+      const response = await fetch('leaderboard-data.json?t=' + Date.now(), {cache: 'no-store'});
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      render(await response.json());
+      stamp.textContent = 'Synced ' + new Date().toTimeString().slice(0, 5);
+    } catch {
+      stamp.textContent = 'Sync failed. Tap Sync to retry.';
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  button.addEventListener('click', sync);
+  sync();
+</script>
 </body>
 </html>
