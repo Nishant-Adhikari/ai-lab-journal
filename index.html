@@ -347,6 +347,14 @@
   .tst{z-index:3}
   .term{z-index:3}
   .exp .body b{color:var(--ink); font-weight:600}
+  @media(max-width:640px){
+    .topbar .topnav a:not(.btn):not(.leaders){display:none}
+    .topbar .topnav a.leaders{display:inline}
+  }
+  @media(max-width:1120px){
+    .hero .topbar,.topbar.nav{gap:10px; flex-wrap:wrap; align-items:center}
+    .topbar .topnav{gap:12px; flex-wrap:wrap}
+  }
 </style>
 </head>
 <body>
@@ -366,6 +374,7 @@
       <a href="#film">The Film</a>
       <a href="#experiments">Experiments</a>
       <a href="benchmarks.html">Benchmarks</a>
+      <a class="leaders" href="leaderboard.html">Leaderboard</a>
       <a href="timeline.html">Timeline</a>
       <a href="blogs.html">Blog</a>
       <a href="open-source.html">Open Source</a>
