@@ -27,8 +27,8 @@
     {
       "name": "Trunks",
       "lane": "ChatGPT",
-      "points": 13,
-      "jobs": 1,
+      "points": 26,
+      "jobs": 2,
       "firstPassPercent": 100,
       "avgLeadMinutes": 10,
       "interventionsPerJob": 0,
